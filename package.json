@@ -1,0 +1,11 @@
+{
+  "name": "anul-methnula-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anul Methnula's personal portfolio website",
+  "scripts": {
+    "dev": "node --watch server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/validate.mjs"
+  }
+}

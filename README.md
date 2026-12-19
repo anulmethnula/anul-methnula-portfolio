@@ -57,7 +57,21 @@ The goal is to show how I understand business problems, translate requirements i
 
 ## Run Locally
 
-The portfolio is browser based. Open `index.html` locally or host it using a static hosting service.
+Start the local development server (Node.js 20 or newer is recommended):
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:5173`. No dependency installation is required.
+
+To verify the production build:
+
+```bash
+npm run build
+```
+
+For this static site, the build command validates the inline JavaScript and every local asset reference.
 
 ## Resume Files
 

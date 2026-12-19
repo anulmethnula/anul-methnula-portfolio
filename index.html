@@ -2317,7 +2317,7 @@
     transform:none;
     filter:none;
   }
-  .projects-section .quest-card:hover .project-media img{ transform:scale(1.025); }
+  .projects-section .quest-card:hover .project-media img{ transform:scale(1.055); filter:saturate(1.08) contrast(1.03); }
   .projects-section .quest-card > :not(.project-media){ margin-inline:22px; }
   .projects-section .quest-card::before{
     border-color:rgba(201,107,50,.34);
@@ -2371,9 +2371,14 @@
     text-align:left;
   }
   .projects-section .quest-card li::before{ border-color:#c96b32; }
+  .projects-section .project-type{ position:absolute; z-index:3; top:16px; right:16px; margin:0; padding:6px 9px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(8,12,15,.76); color:#f0ece6; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; backdrop-filter:blur(10px); }
+  .projects-section .quest-card{ position:relative; overflow:hidden; }
+  .projects-section .project-media::before{ content:""; position:absolute; z-index:2; inset:0; background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.12) 48%,transparent 61%); transform:translateX(-120%); transition:transform .75s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+  .projects-section .quest-card:hover .project-media::before{ transform:translateX(120%); }
   .projects-section .quest-grid.in .quest-card:nth-child(7){ animation-delay:.48s; }
   .projects-section .quest-grid.in .quest-card:nth-child(8){ animation-delay:.56s; }
   .projects-section .quest-grid.in .quest-card:nth-child(9){ animation-delay:.64s; }
+  .projects-section .quest-grid.in .quest-card:nth-child(n+10){ animation-delay:.7s; }
   @media (max-width:1050px){ .projects-section .quest-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:650px){
     .projects-section{ padding-top:88px !important; padding-bottom:58px !important; scroll-margin-top:82px; }
@@ -5743,6 +5748,91 @@
     .contact-final-portrait img{ transform:none !important; transition:none; }
     .contact-final-btn,.footer-scroll-top{ transition:none; }
   }
+
+  /* Cinematic 3D hero — isolated from the portfolio sections below. */
+  .page > section.hero,
+  html[data-theme="light"] .page > section.hero{
+    --px:0; --py:0; --hero-scroll:0;
+    position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(460px,1.1fr); align-items:center;
+    width:100%; height:max(720px,100svh); min-height:720px; max-height:960px;
+    padding:128px clamp(28px,5.5vw,96px) 66px !important; overflow:clip;
+    color:#f5f5f3; background:
+      radial-gradient(circle at 72% 42%,rgba(213,218,222,.15),transparent 25%),
+      radial-gradient(circle at 16% 28%,rgba(255,255,255,.055),transparent 32%),
+      linear-gradient(128deg,#070809 0%,#111315 47%,#050607 100%) !important;
+    perspective:1400px; isolation:isolate;
+  }
+  .page > section.hero::before,
+  html[data-theme="light"] .page > section.hero::before{
+    content:""; position:absolute; z-index:0; inset:0; opacity:1; animation:none;
+    background:
+      linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px),
+      linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px);
+    background-size:72px 72px; transform:perspective(700px) rotateX(62deg) scale(1.65) translateY(26%);
+    transform-origin:center bottom; mask-image:linear-gradient(to bottom,transparent 8%,#000 60%,transparent 98%);
+    pointer-events:none;
+  }
+  .page > section.hero::after{ content:"" !important; position:absolute; z-index:7; right:0; bottom:-1px; left:0; display:block !important; height:150px; background:linear-gradient(to bottom,transparent,#161616 96%); pointer-events:none; }
+  .hero-copy{
+    position:relative; z-index:5; width:min(100%,760px); max-width:760px; margin:0; padding:0; translate:0 0;
+    transform:translate3d(calc(var(--px) * -7px),calc(var(--py) * -5px - var(--hero-scroll) * 46px),70px) scale(calc(1 - var(--hero-scroll) * .025));
+    transform-style:preserve-3d; opacity:calc(1 - var(--hero-scroll) * .72); will-change:transform,opacity;
+  }
+  .hero-kicker{ margin:0 0 24px; color:#b8bec3; font-size:clamp(.69rem,.78vw,.83rem); font-weight:700; letter-spacing:.25em; text-transform:uppercase; opacity:0; animation:cinemaDetail .7s .16s cubic-bezier(.2,.75,.2,1) forwards; }
+  .hero-copy h1{ width:100%; margin:0 0 22px; color:#f4f4f2; font-family:Inter,'Helvetica Neue',Arial,sans-serif; font-size:clamp(5.25rem,8.7vw,9.2rem); font-weight:760; line-height:.79; letter-spacing:-.075em !important; text-align:left; transform-style:preserve-3d; }
+  .hero-copy h1 .hero-line{ display:block; width:max-content; max-width:100%; margin:0; overflow:visible; perspective:900px; }
+  .hero-copy h1 .hero-line + .hero-line{ margin-top:.045em; }
+  .hero-copy h1 .hero-line:last-child{ font-size:.72em; letter-spacing:-.055em; }
+  .hero-copy h1 .name-face,
+  html[data-theme="light"] .hero-copy h1 .name-face{ display:flex; width:max-content; max-width:100%; color:#f2f2f0; background:linear-gradient(112deg,#fff 2%,#aeb4b9 46%,#f7f7f5 71%,#777d82); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; opacity:1; transform:none; text-shadow:0 18px 34px rgba(0,0,0,.42); }
+  .page.active .hero-copy h1 .hero-line > .name-face,
+  html[data-theme="light"] .page.active .hero-copy h1 .hero-line > .name-face{ animation:none !important; opacity:1 !important; transform:none !important; color:#f2f2f0 !important; background:linear-gradient(112deg,#fff 2%,#aeb4b9 46%,#f7f7f5 71%,#777d82) !important; -webkit-background-clip:text !important; background-clip:text !important; -webkit-text-fill-color:transparent !important; }
+  .hero-copy h1 .name-face{ flex-wrap:nowrap !important; white-space:nowrap; }
+  .hero-copy h1 .name-face > .glyph{ display:inline-block !important; margin:0 !important; color:#f2f2f0 !important; background:linear-gradient(112deg,#fff 2%,#aeb4b9 46%,#f7f7f5 71%,#777d82) !important; -webkit-background-clip:text !important; background-clip:text !important; -webkit-text-fill-color:transparent !important; opacity:0; transform:translate3d(0,85%,80px) rotateX(-72deg); transform-origin:50% 100%; animation:glyphRise .9s cubic-bezier(.16,.8,.22,1) forwards; }
+  .hero-copy .hero-line:first-child .glyph:nth-child(1){animation-delay:.18s}.hero-copy .hero-line:first-child .glyph:nth-child(2){animation-delay:.23s}.hero-copy .hero-line:first-child .glyph:nth-child(3){animation-delay:.28s}.hero-copy .hero-line:first-child .glyph:nth-child(4){animation-delay:.33s}
+  .hero-copy .hero-line:last-child .glyph:nth-child(1){animation-delay:.34s}.hero-copy .hero-line:last-child .glyph:nth-child(2){animation-delay:.39s}.hero-copy .hero-line:last-child .glyph:nth-child(3){animation-delay:.44s}.hero-copy .hero-line:last-child .glyph:nth-child(4){animation-delay:.49s}.hero-copy .hero-line:last-child .glyph:nth-child(5){animation-delay:.54s}.hero-copy .hero-line:last-child .glyph:nth-child(6){animation-delay:.59s}.hero-copy .hero-line:last-child .glyph:nth-child(7){animation-delay:.64s}.hero-copy .hero-line:last-child .glyph:nth-child(8){animation-delay:.69s}
+  .hero-title{ max-width:680px; margin:0; color:#f1f1ef; font-size:clamp(1.15rem,1.7vw,1.7rem); font-weight:620; line-height:1.25; letter-spacing:-.025em; opacity:0; transform:translateY(16px); animation:cinemaDetail .72s .72s cubic-bezier(.2,.75,.2,1) forwards !important; }
+  .hero-title span{ color:#8e959a; font-weight:400; }
+  .hero p.blurb,html[data-theme="light"] .hero p.blurb{ max-width:590px; margin:13px 0 0; color:#aeb2b5; font-size:clamp(.98rem,1.12vw,1.12rem); line-height:1.65; opacity:0; transform:translateY(16px); animation:cinemaDetail .72s .82s cubic-bezier(.2,.75,.2,1) forwards !important; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; opacity:0; transform:translateY(16px); animation:cinemaDetail .72s .92s cubic-bezier(.2,.75,.2,1) forwards; }
+  .hero-button{ display:inline-flex; align-items:center; justify-content:center; gap:11px; min-height:48px; padding:0 20px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:#eee; font-size:.84rem; font-weight:700; text-decoration:none; letter-spacing:.01em; transition:transform .24s ease,background-color .24s ease,border-color .24s ease,box-shadow .24s ease; }
+  .hero-button i{ font-size:.72rem; transition:transform .24s ease; }
+  .hero-button-primary{ border-color:#d9dcde; background:linear-gradient(135deg,#f5f5f3,#aeb4b9); color:#111315; box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px #fff; }
+  .hero-button-secondary{ background:rgba(255,255,255,.045); backdrop-filter:blur(12px); }
+  .hero-button:hover{ transform:translateY(-3px); box-shadow:0 16px 34px rgba(0,0,0,.38); }
+  .hero-button:hover i{ transform:translateX(3px); }.hero-button-secondary:hover i{ transform:translateY(3px); }
+  .hero-stage{ position:relative; z-index:3; align-self:stretch; min-width:0; transform:translate3d(calc(var(--px) * 7px),calc(var(--py) * 5px - var(--hero-scroll) * 25px),0) scale(calc(1 - var(--hero-scroll) * .018)); transform-style:preserve-3d; opacity:calc(1 - var(--hero-scroll) * .52); will-change:transform,opacity; }
+  .hero-stage [data-depth]{ --depth:1; transform-style:preserve-3d; will-change:transform; }
+  .metal-sculpture{ position:absolute; z-index:0; top:14%; left:50%; width:min(38vw,560px); aspect-ratio:1; transform:translate3d(calc(-50% + var(--px) * 15px),calc(var(--py) * 12px),-80px) rotateX(calc(66deg + var(--py) * -5deg)) rotateZ(calc(-17deg + var(--px) * 5deg)); filter:drop-shadow(0 38px 36px rgba(0,0,0,.58)); animation:sculptureFloat 9s ease-in-out infinite; }
+  .metal-ring{ position:absolute; inset:13%; border:clamp(15px,2vw,30px) solid transparent; border-radius:50%; background:linear-gradient(135deg,#f7f8f8 2%,#555b60 22%,#e3e5e6 44%,#24282b 65%,#aeb4b8 84%,#f4f4f2) border-box; -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; box-shadow:inset 0 0 22px rgba(255,255,255,.28),0 25px 48px rgba(0,0,0,.46); }
+  .ring-two{ inset:23%; transform:rotateX(67deg) rotateY(22deg); }.ring-three{ inset:31%; transform:rotateY(68deg) rotateX(15deg); }
+  .metal-core{ position:absolute; inset:39%; border-radius:50%; background:radial-gradient(circle at 30% 24%,#fff,#7e8489 27%,#292d30 58%,#d9dcde 76%,#151719); box-shadow:inset -18px -24px 35px rgba(0,0,0,.52),0 20px 42px rgba(0,0,0,.5); }
+  .portrait-aura{ position:absolute; z-index:1; top:19%; left:50%; width:min(39vw,590px); height:68%; border-radius:48% 48% 12% 12%; background:radial-gradient(ellipse at 50% 42%,rgba(238,241,242,.22),rgba(142,149,154,.07) 45%,transparent 72%); transform:translate3d(calc(-50% + var(--px) * 12px),calc(var(--py) * 9px),10px); filter:blur(2px); }
+  .hero-portrait{ position:absolute; z-index:3; inset:auto 0 0 50%; width:min(42vw,650px); height:88%; transform:translate3d(calc(-50% + var(--px) * 22px),calc(var(--py) * 14px),90px); transform-origin:center bottom; filter:drop-shadow(0 30px 24px rgba(0,0,0,.58)); }
+  .hero-portrait img{ display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:saturate(.62) contrast(1.06) brightness(.94); }
+  .glass-panel{ position:absolute; z-index:5; display:grid; grid-template-columns:34px auto; column-gap:10px; min-width:190px; padding:13px 15px; border:1px solid rgba(255,255,255,.17); border-radius:14px; background:linear-gradient(145deg,rgba(225,229,231,.13),rgba(80,85,89,.07)); color:#f1f1ef; box-shadow:0 18px 38px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.14); backdrop-filter:blur(16px) saturate(115%); }
+  .glass-panel i{ grid-row:1/3; align-self:center; display:grid; place-items:center; width:34px; height:34px; border:1px solid rgba(255,255,255,.16); border-radius:9px; color:#cbd0d3; background:rgba(255,255,255,.06); }.glass-panel span{ font-size:.76rem; font-weight:750; }.glass-panel small{ margin-top:2px; color:#9ca2a6; font-size:.62rem; letter-spacing:.02em; }
+  .panel-analysis{ top:25%; left:1%; transform:translate3d(calc(var(--px) * 28px),calc(var(--py) * 20px),150px) rotateY(8deg); }.panel-delivery{ top:53%; right:-2%; transform:translate3d(calc(var(--px) * 25px),calc(var(--py) * 18px),130px) rotateY(-8deg); }.panel-build{ bottom:12%; left:6%; transform:translate3d(calc(var(--px) * 31px),calc(var(--py) * 23px),170px) rotateY(6deg); }
+  .stage-floor{ position:absolute; z-index:2; right:7%; bottom:1%; left:8%; height:14%; border-radius:50%; background:radial-gradient(ellipse,rgba(214,218,220,.18),rgba(55,59,62,.09) 42%,transparent 72%); transform:rotateX(72deg); filter:blur(5px); }
+  .hero-scroll-cue{ position:absolute; z-index:9; bottom:25px; left:50%; display:flex; align-items:center; gap:10px; color:#9ca1a5; font-size:.65rem; font-weight:700; letter-spacing:.17em; text-decoration:none; text-transform:uppercase; transform:translateX(-50%); transition:color .2s ease; }.hero-scroll-cue i{ animation:scrollCue 1.8s ease-in-out infinite; }.hero-scroll-cue:hover{ color:#fff; }
+  @keyframes glyphRise{ to{ opacity:1; transform:translate3d(0,0,0) rotateX(0); } }
+  @keyframes cinemaDetail{ to{ opacity:1; transform:translateY(0); } }
+  @keyframes sculptureFloat{ 0%,100%{ margin-top:0; }50%{ margin-top:-10px; } }
+  @keyframes scrollCue{ 0%,100%{ transform:translateY(0); }50%{ transform:translateY(5px); } }
+  @media (max-width:980px){
+    .page > section.hero,html[data-theme="light"] .page > section.hero{ grid-template-columns:minmax(0,.92fr) minmax(360px,1.08fr); padding-inline:clamp(24px,4vw,46px) !important; }
+    .hero-copy h1{ font-size:clamp(4.5rem,9vw,6.6rem); }.glass-panel{ min-width:165px; padding:11px 12px; }.panel-analysis{ left:-5%; }.panel-delivery{ right:-7%; }
+  }
+  @media (max-width:760px){
+    .page > section.hero,html[data-theme="light"] .page > section.hero{ display:block; height:760px; min-height:700px; max-height:820px; padding:104px 18px 44px !important; }
+    .hero-copy{ z-index:6; width:100%; transform:none; opacity:1; }.hero-kicker{ margin-bottom:15px; font-size:.58rem; letter-spacing:.18em; }.hero-copy h1{ width:100%; margin-bottom:13px; font-size:clamp(3.6rem,18vw,5.25rem); line-height:.78; }.hero-title{ font-size:1.02rem; }.hero p.blurb,html[data-theme="light"] .hero p.blurb{ max-width:34ch; margin-top:8px; font-size:.84rem; line-height:1.5; }.hero-actions{ gap:8px; margin-top:17px; }.hero-button{ min-height:42px; padding:0 15px; font-size:.72rem; }
+    .hero-stage{ position:absolute; z-index:2; right:-12%; bottom:0; width:76%; height:64%; transform:none; opacity:.78; }.hero-portrait{ width:min(72vw,500px); height:82%; right:0; left:53%; }.metal-sculpture{ top:24%; width:min(65vw,440px); }.portrait-aura{ top:27%; width:66vw; height:56%; }.glass-panel{ display:none; }.hero-scroll-cue{ display:none; }
+    .page > section.hero::after{ height:100px; }
+  }
+  @media (max-width:420px){ .hero-copy h1{ font-size:clamp(3.25rem,17.5vw,4.35rem); }.hero-actions{ max-width:310px; }.hero-button{ flex:1 1 auto; }.hero-stage{ right:-18%; width:84%; opacity:.7; } }
+  @media (prefers-reduced-motion:reduce){
+    .hero-copy,.hero-stage,.metal-sculpture,.portrait-aura,.hero-portrait,.glass-panel{ transform:none !important; animation:none !important; }.hero-copy .glyph,.hero-kicker,.hero-title,.hero p.blurb,.hero-actions{ opacity:1 !important; transform:none !important; animation:none !important; }.hero-scroll-cue i{ animation:none; }
+  }
 </style>
 </head>
 <body>
@@ -5829,10 +5919,28 @@
   <main class="page active" id="page-pm">
     <section class="hero" id="home" aria-labelledby="hero-name">
       <div class="hero-copy">
-      <h1 id="hero-name"><span class="hero-line"><span>ANUL</span></span><span class="hero-line"><span>METHNULA</span></span></h1>
-        <p class="hero-title">Business Analyst &amp; Project Manager</p>
-        <p class="blurb">Turning business needs into clear requirements, practical plans, and impactful digital solutions.</p>
+        <p class="hero-kicker">Strategy &bull; Delivery &bull; Technology</p>
+        <h1 id="hero-name" aria-label="Anul Methnula">
+          <span class="hero-line" aria-hidden="true"><span class="name-face"><span class="glyph">A</span><span class="glyph">N</span><span class="glyph">U</span><span class="glyph">L</span></span></span>
+          <span class="hero-line" aria-hidden="true"><span class="name-face"><span class="glyph">M</span><span class="glyph">E</span><span class="glyph">T</span><span class="glyph">H</span><span class="glyph">N</span><span class="glyph">U</span><span class="glyph">L</span><span class="glyph">A</span></span></span>
+        </h1>
+        <p class="hero-title">Business Analyst <span>&amp;</span> Project Manager</p>
+        <p class="blurb">I translate complex business needs into clear requirements, confident delivery plans and digital products built to perform.</p>
+        <div class="hero-actions">
+          <a class="hero-button hero-button-primary" href="#projects-pm">View Projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="hero-button hero-button-secondary" href="docs/resumes/Anul%20Methnula-%20BA%20Resume.pdf" download="Anul Methnula - Business Analyst Resume.pdf">Download CV <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
       </div>
+      <div class="hero-stage" id="heroStage" aria-hidden="true">
+        <div class="metal-sculpture" data-depth=".3"><span class="metal-ring ring-one"></span><span class="metal-ring ring-two"></span><span class="metal-ring ring-three"></span><span class="metal-core"></span></div>
+        <div class="portrait-aura" data-depth=".42"></div>
+        <div class="hero-portrait" data-depth=".68"><img src="assets/images/anul-portrait-cutout.png" alt="" width="1254" height="1254" fetchpriority="high"></div>
+        <div class="glass-panel panel-analysis" data-depth=".92"><i class="fa-solid fa-chart-simple"></i><span>Business Analysis</span><small>Requirements &amp; insight</small></div>
+        <div class="glass-panel panel-delivery" data-depth=".82"><i class="fa-solid fa-diagram-project"></i><span>Project Management</span><small>Plan &bull; align &bull; deliver</small></div>
+        <div class="glass-panel panel-build" data-depth="1"><i class="fa-solid fa-code"></i><span>Development</span><small>From logic to launch</small></div>
+        <div class="stage-floor"></div>
+      </div>
+      <a class="hero-scroll-cue" href="#skills" aria-label="Continue to Skills"><span>Explore expertise</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <section class="skill-showcase" id="skills">
@@ -5853,115 +5961,139 @@
 
     <section class="projects-section" id="projects-pm">
       <div class="sec-title"><span class="bracket">[02] PORTFOLIO</span><h2>Featured Projects</h2></div>
-      <p class="projects-intro">A selection of academic, software and business projects delivered through planning, analysis and team coordination.</p>
+      <p class="projects-intro">Professional and academic systems shaped through business analysis, project coordination and hands-on development.</p>
       <div class="quest-grid">
         <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/qr.png" alt="QR-based electronic ticketing system interface" width="1024" height="559" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>QR-Based E-Ticketing System</h3>
-          <div class="quest-meta">React PWA | Flutter | Node.js | Firebase &bull; Team of 4</div>
-          <div class="project-role">Business Analyst</div>
-          <ul>
-            <li>Translated stakeholder needs into requirements, UML models, system architecture, and acceptance criteria.</li>
-            <li>Defined QR trip management, digital wallet, and dynamic fare-calculation workflows.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-phone"><img src="assets/media/gas.png" alt="Online gas ordering and delivery system interface" width="1024" height="559" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>Online Gas Delivery System</h3>
-          <div class="quest-meta">Figma | Draw.io &bull; Team of 5</div>
-          <div class="project-role">Business Analyst</div>
-          <ul>
-            <li>Converted stakeholder needs into a clear scope and prioritized system requirements.</li>
-            <li>Designed BPMN processes and Figma wireframes for ordering and delivery workflows.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/queue.png" alt="Queue management system project interface" width="1024" height="559" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>Queue Management System</h3>
-          <div class="quest-meta">Agile | Scrum | Project Delivery</div>
-          <div class="project-role">Project Manager</div>
-          <ul>
-            <li>Managed the sprint backlog, planning poker, daily scrums, and delivery milestones.</li>
-            <li>Tracked epics, requirements, and blockers while maintaining complete project documentation.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/feedback.png" alt="QR-based guest and resident feedback system dashboard" width="1672" height="941" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>Guest &amp; Resident Feedback System</h3>
-          <div class="quest-meta">Figma | Draw.io | SRS Documentation</div>
-          <div class="project-role">Business Analyst</div>
-          <ul>
-            <li>Defined functional and non-functional requirements for QR feedback across residential and shared facilities.</li>
-            <li>Designed feedback and dashboard flows, data models, API requirements, acceptance criteria, and urgent-rating alerts.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/hotel.png" alt="Hotel booking and administration system interface" width="728" height="484" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>Hotel Management System</h3>
-          <div class="quest-meta">Web Technologies | MySQL &bull; Team of 4</div>
-          <div class="project-role">Business Analyst</div>
-          <ul>
-            <li>Modeled booking and administration requirements using use-case, class, sequence, and ER diagrams.</li>
-            <li>Specified customer booking and admin workflows for a structured MySQL-backed solution.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/erp.png" alt="Advanced enterprise resource planning project dashboard" width="1024" height="572" loading="lazy"></div></div>
-          <div class="project-content">
-          <h3>Advanced Enterprise Resource Planning</h3>
-          <div class="quest-meta">SAP S/4HANA | Oracle NetSuite &bull; Team of 5</div>
-          <div class="project-role">Business Analyst</div>
-          <ul>
-            <li>Compared ERP modules, integrations, implementation approaches, and business use cases.</li>
-            <li>Evaluated transformation risks and mitigation strategies, presenting findings to stakeholders.</li>
-          </ul>
-          </div>
-        </div></div>
-        <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/camy_entrepreneurs_dashboard_workspace.png" alt="CAMY Entrepreneurs platform sales, orders, inventory and payout dashboard" width="1448" height="1086" loading="lazy"></div></div>
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/camy-entrepreneurs-cover.webp" alt="CAMY Entrepreneurs commerce operations dashboard" width="1600" height="900" loading="lazy"></div>
           <div class="project-content">
           <h3>CAMY Entrepreneurs Digital Platform</h3>
-          <div class="quest-meta">Technology: React | PHP | MySQL</div>
+          <div class="quest-meta">React | PHP | MySQL &bull; Commerce Operations</div>
           <div class="project-role">Software Developer</div>
           <ul>
-            <li>Developed and maintained platform features for entrepreneur selling, COD orders, stock, payouts, and credit workflows.</li>
-            <li>Implemented business logic, UI flows, and backend functionality to support day-to-day platform operations.</li>
+            <li>Developed workflows for entrepreneur selling, COD orders, stock, payouts and credit operations.</li>
+            <li>Translated operational needs into maintainable interface flows, business logic and backend features.</li>
           </ul>
           </div>
         </div></div>
         <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/zevenra_luxury_fashion_e_commerce_showcase.png" alt="ZEVENRA luxury fashion storefront, shopping cart and commerce administration dashboard" width="1448" height="1086" loading="lazy"></div></div>
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/stockeasy-cover.webp" alt="StockEasy inventory, purchasing and delivery dashboard" width="1600" height="900" loading="lazy"></div>
           <div class="project-content">
-          <h3>ZEVENRA Commerce Platform</h3>
-          <div class="quest-meta">Technology: React | TypeScript | Vercel</div>
-          <div class="project-role">Founder &amp; Software Developer</div>
+          <h3>StockEasy – Stock Management System</h3>
+          <div class="quest-meta">Inventory | Purchasing | Receiving | Delivery</div>
+          <div class="project-role">Business Analyst &amp; Developer</div>
           <ul>
-            <li>Built and managed the ZEVENRA e-commerce platform for product discovery, cart, checkout, pre-orders, and admin operations.</li>
-            <li>Designed and developed customer-facing features, business workflows, deployment setup, and ongoing platform improvements.</li>
+            <li>Mapped end-to-end stock, supplier, purchasing, receiving and delivery workflows.</li>
+            <li>Designed a practical system for real-time inventory control, alerts and operational reporting.</li>
           </ul>
           </div>
         </div></div>
         <div class="project-card-reveal"><div class="quest-card">
-          <div class="project-media"><div class="device-shell device-screen"><img src="assets/media/supun_erp_logistics_workspace_dashboard.png" alt="Supun ERP purchasing, inventory, sales and customer balances dashboard" width="1448" height="1086" loading="lazy"></div></div>
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/supun-erp-cover.webp" alt="Supun ERP purchasing, inventory and finance workspace" width="1600" height="900" loading="lazy"></div>
           <div class="project-content">
           <h3>Supun ERP</h3>
-          <div class="quest-meta">Technology: Laravel | PHP | MariaDB</div>
+          <div class="quest-meta">Laravel | PHP | MariaDB &bull; Enterprise Operations</div>
           <div class="project-role">Software Developer</div>
           <ul>
-            <li>Developed ERP features for purchasing, GRN, inventory, sales, receipts, and customer balances.</li>
-            <li>Implemented business logic, database relationships, and operational workflows to improve stock and financial processing.</li>
+            <li>Developed purchasing, GRN, inventory, sales, receipt and customer-balance capabilities.</li>
+            <li>Implemented database relationships and business rules that streamlined stock and financial processing.</li>
           </ul>
           </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/zevenra-commerce-cover.webp" alt="ZEVENRA luxury commerce storefront and administration interface" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>ZEVENRA Commerce Platform</h3>
+          <div class="quest-meta">React | TypeScript | Vercel &bull; E-commerce</div>
+          <div class="project-role">Founder &amp; Software Developer</div>
+          <ul>
+            <li>Built product discovery, cart, checkout, pre-order and commerce administration experiences.</li>
+            <li>Owned product direction, customer workflows, deployment and continuous platform improvement.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/zevenra-hub-cover.webp" alt="ZEVENRA Hub campaign, launch and team operations workspace" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>ZEVENRA Hub</h3>
+          <div class="quest-meta">Operations Hub | Content | Team Collaboration</div>
+          <div class="project-role">Product Owner &amp; Developer</div>
+          <ul>
+            <li>Centralized launch planning, campaign assets, approvals, tasks and shared team resources.</li>
+            <li>Defined the product roadmap and built workflows that improved visibility across fashion operations.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/anything-at-supun-cover.webp" alt="Anything at Supun responsive retail storefront" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>Anything at Supun</h3>
+          <div class="quest-meta">Responsive Web | E-commerce | Frontend Modernization</div>
+          <div class="project-role">Frontend Developer</div>
+          <ul>
+            <li>Redeveloped the retail storefront with responsive product discovery, cart and checkout journeys.</li>
+            <li>Improved information hierarchy, usability and cross-device consistency for customer-facing commerce.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/supun-it-solutions-cover.webp" alt="Supun IT Solutions service and project delivery workspace" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>Supun IT Solutions</h3>
+          <div class="quest-meta">B2B Website | Client Portal | Delivery Tracking</div>
+          <div class="project-role">Business Analyst &amp; Developer</div>
+          <ul>
+            <li>Structured service discovery, client requests and delivery milestones around real business needs.</li>
+            <li>Connected requirements, solution planning, UAT and support visibility in a professional digital experience.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/guest-feedback-cover.webp" alt="Guest and resident feedback analytics dashboard" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>Guest &amp; Resident Feedback System</h3>
+          <div class="quest-meta">Figma | Draw.io | SRS &bull; QR Feedback</div>
+          <div class="project-role">Business Analyst</div>
+          <ul>
+            <li>Defined functional and non-functional requirements for facility-wide QR feedback collection.</li>
+            <li>Designed data models, API requirements, dashboards, acceptance criteria and urgent-rating alerts.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/ymac-footwear-cover.webp" alt="Y-MAC footwear storefront and inventory dashboard" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content">
+          <h3>Y-MAC Footwear</h3>
+          <div class="quest-meta">E-commerce | Inventory | Responsive Product UX</div>
+          <div class="project-role">Business Analyst &amp; Developer</div>
+          <ul>
+            <li>Designed product browsing, size selection, stock visibility, cart and order-processing workflows.</li>
+            <li>Aligned customer experience with inventory controls and actionable sales reporting.</li>
+          </ul>
+          </div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/camy-event-registration-cover.webp" alt="CAMY event discovery, registration and organizer dashboard" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>CAMY Event Registration</h3><div class="quest-meta">Event Discovery | QR Tickets | Organizer Analytics</div><div class="project-role">Software Developer</div><ul><li>Built responsive event discovery, registration, digital ticket and attendee check-in journeys.</li><li>Delivered organizer workflows for event setup, attendee management and live participation metrics.</li></ul></div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/advanced-erp-cover.webp" alt="Advanced enterprise resource planning analytics dashboard" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>Advanced Enterprise Resource Planning</h3><div class="quest-meta">SAP S/4HANA | Oracle NetSuite &bull; Team of 5</div><div class="project-role">Business Analyst</div><ul><li>Compared ERP modules, integrations, implementation approaches and business use cases.</li><li>Evaluated transformation risks and mitigation strategies, then presented findings to stakeholders.</li></ul></div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/qr-ticketing-cover.webp" alt="QR-based electronic ticketing application interface" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>QR-Based E-Ticketing System</h3><div class="quest-meta">React PWA | Flutter | Node.js | Firebase</div><div class="project-role">Business Analyst</div><ul><li>Translated stakeholder needs into requirements, UML models, architecture and acceptance criteria.</li><li>Defined QR trip, digital-wallet and dynamic fare-calculation workflows for a four-person team.</li></ul></div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/gas-delivery-cover.webp" alt="Online gas ordering and delivery application interface" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>Online Gas Delivery System</h3><div class="quest-meta">Figma | Draw.io &bull; Team of 5</div><div class="project-role">Business Analyst</div><ul><li>Converted stakeholder needs into a clear scope and prioritized system requirements.</li><li>Designed BPMN processes and wireframes for ordering, fulfillment and delivery workflows.</li></ul></div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/queue-management-cover.webp" alt="Queue management project delivery interface" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>Queue Management System</h3><div class="quest-meta">Agile | Scrum | Project Delivery</div><div class="project-role">Project Manager</div><ul><li>Managed the sprint backlog, planning poker, daily scrums and delivery milestones.</li><li>Tracked epics, requirements, risks and blockers while maintaining project documentation.</li></ul></div>
+        </div></div>
+        <div class="project-card-reveal"><div class="quest-card">
+          <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/hotel-management-cover.webp" alt="Hotel booking and administration system interface" width="1600" height="900" loading="lazy"></div>
+          <div class="project-content"><h3>Hotel Management System</h3><div class="quest-meta">Web Technologies | MySQL &bull; Team of 4</div><div class="project-role">Business Analyst</div><ul><li>Modeled booking and administration requirements with use-case, class, sequence and ER diagrams.</li><li>Specified customer booking and admin workflows for a structured MySQL-backed solution.</li></ul></div>
         </div></div>
       </div>
     </section>
@@ -7035,6 +7167,46 @@
       game.style.setProperty('--gx','50%'); game.style.setProperty('--gy','50%');
       game.style.setProperty('--grx','0deg'); game.style.setProperty('--gry','0deg');
     },{passive:true});
+  })();
+
+  // Cinematic hero depth: one RAF loop, no rendering library or continuous idle work.
+  (()=>{
+    const hero=document.getElementById('home');
+    if(!hero) return;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const precise=window.matchMedia('(hover: hover) and (pointer: fine)');
+    let targetX=0,targetY=0,currentX=0,currentY=0,frame=0;
+    const renderPointer=()=>{
+      currentX+=(targetX-currentX)*.11;
+      currentY+=(targetY-currentY)*.11;
+      hero.style.setProperty('--px',currentX.toFixed(3));
+      hero.style.setProperty('--py',currentY.toFixed(3));
+      if(Math.abs(targetX-currentX)>.002||Math.abs(targetY-currentY)>.002) frame=requestAnimationFrame(renderPointer);
+      else frame=0;
+    };
+    const queuePointer=()=>{ if(!frame&&!reduced.matches&&precise.matches) frame=requestAnimationFrame(renderPointer); };
+    hero.addEventListener('pointermove',event=>{
+      if(reduced.matches||!precise.matches) return;
+      const bounds=hero.getBoundingClientRect();
+      targetX=Math.max(-1,Math.min(1,((event.clientX-bounds.left)/bounds.width-.5)*2));
+      targetY=Math.max(-1,Math.min(1,((event.clientY-bounds.top)/bounds.height-.5)*2));
+      queuePointer();
+    },{passive:true});
+    hero.addEventListener('pointerleave',()=>{ targetX=0; targetY=0; queuePointer(); },{passive:true});
+
+    let scrollFrame=0;
+    const renderScroll=()=>{
+      scrollFrame=0;
+      if(reduced.matches){ hero.style.setProperty('--hero-scroll','0'); return; }
+      const bounds=hero.getBoundingClientRect();
+      const progress=Math.max(0,Math.min(1,-bounds.top/(bounds.height*.72)));
+      hero.style.setProperty('--hero-scroll',progress.toFixed(3));
+    };
+    const queueScroll=()=>{ if(!scrollFrame) scrollFrame=requestAnimationFrame(renderScroll); };
+    window.addEventListener('scroll',queueScroll,{passive:true});
+    window.addEventListener('resize',queueScroll,{passive:true});
+    reduced.addEventListener?.('change',()=>{ targetX=0; targetY=0; queuePointer(); queueScroll(); });
+    renderScroll();
   })();
 
   // ---- sticky cta ----
