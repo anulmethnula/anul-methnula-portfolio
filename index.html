@@ -5944,6 +5944,344 @@
     .page > section.projects-section,html[data-theme="light"] .page > section.projects-section{ padding-top:72px !important; padding-bottom:78px !important; }
     .project-carousel{ padding-inline:14px; }.carousel-viewport{ height:478px; }.project-slide{ width:100%; height:450px; border-radius:21px; }.project-slide.is-active{ transform:translate3d(0,0,0); }.project-slide.is-active:hover{ transform:translate3d(0,-3px,0); }.project-slide.is-prev{ transform:translate3d(-45px,12px,-80px) scale(.94); }.project-slide.is-next{ transform:translate3d(45px,12px,-80px) scale(.94); }.project-slide-cover{ border-radius:14px; }.project-slide-body{ padding:15px 17px 18px; }.project-slide h3{ font-size:1.3rem; }.project-slide p{ margin-right:44px; font-size:.82rem; }.carousel-control{ top:40%; }.carousel-footer{ margin-top:4px; }
   }
+
+  /* Projects viewport fit: keep the complete showcase inside one desktop window. */
+  #projects-pm.projects-section,
+  html[data-theme="light"] #projects-pm.projects-section{
+    box-sizing:border-box !important; display:flex !important; flex-direction:column; justify-content:center;
+    width:100% !important; min-height:100svh !important; height:auto !important;
+    padding:108px clamp(18px,3vw,52px) 28px !important; overflow:hidden !important;
+    background-color:#0c0e0f !important;
+    background-image:radial-gradient(circle at 50% 56%,rgba(191,198,202,.11),transparent 31%),linear-gradient(145deg,#080a0b,#15181a 50%,#090b0c) !important;
+  }
+  #projects-pm .sec-title{ flex:0 0 auto; margin:0 auto 8px !important; }
+  #projects-pm .sec-title .bracket{ margin-bottom:7px !important; }
+  #projects-pm .sec-title h2,html[data-theme="light"] #projects-pm .sec-title h2{ font-size:clamp(2.8rem,4.8vw,4.8rem) !important; line-height:.94 !important; }
+  #projects-pm .projects-intro,html[data-theme="light"] #projects-pm .projects-intro{ flex:0 0 auto; max-width:720px; margin:0 auto 24px !important; font-size:clamp(.92rem,1.05vw,1.05rem) !important; line-height:1.5 !important; }
+  #projects-pm .project-carousel{ flex:0 0 auto; width:min(100%,1320px); padding-inline:68px; }
+  #projects-pm .carousel-viewport{ height:458px; }
+  #projects-pm .project-slide{ width:min(40%,520px); height:432px; }
+  #projects-pm .project-slide-cover{ height:238px; aspect-ratio:auto; }
+  #projects-pm .project-slide-body{ padding:14px 20px 17px; }
+  #projects-pm .project-slide-category{ margin-bottom:8px; padding:5px 9px; font-size:.58rem; }
+  #projects-pm .project-slide h3{ font-size:clamp(1.22rem,1.55vw,1.65rem); line-height:1.08; }
+  #projects-pm .project-slide p{ margin-top:7px; font-size:.8rem; line-height:1.45; }
+  #projects-pm .project-slide-open{ right:17px; bottom:16px; width:38px; height:38px; }
+  #projects-pm .project-slide.is-prev{ transform:translate3d(-132%,24px,-125px) rotateY(11deg) scale(.86); }
+  #projects-pm .project-slide.is-next{ transform:translate3d(32%,24px,-125px) rotateY(-11deg) scale(.86); }
+  #projects-pm .carousel-control{ top:44%; width:46px; height:46px; }
+  #projects-pm .carousel-footer{ min-height:32px; margin-top:0; }
+  @media(max-height:820px) and (min-width:681px){
+    #projects-pm.projects-section,html[data-theme="light"] #projects-pm.projects-section{ padding-top:92px !important; padding-bottom:18px !important; }
+    #projects-pm .sec-title .bracket{ display:none; }
+    #projects-pm .sec-title h2{ font-size:clamp(2.5rem,4vw,3.7rem) !important; }
+    #projects-pm .projects-intro{ margin-bottom:16px !important; }
+    #projects-pm .carousel-viewport{ height:408px; }
+    #projects-pm .project-slide{ height:386px; }
+    #projects-pm .project-slide-cover{ height:205px; }
+    #projects-pm .project-slide-body{ padding-top:12px; }
+    #projects-pm .project-slide h3{ font-size:1.28rem; }
+  }
+  @media(max-width:980px) and (min-width:681px){
+    #projects-pm .project-carousel{ padding-inline:50px; }
+    #projects-pm .project-slide{ width:min(58%,500px); }
+    #projects-pm .project-slide.is-prev{ transform:translate3d(-116%,26px,-110px) rotateY(9deg) scale(.84); }
+    #projects-pm .project-slide.is-next{ transform:translate3d(16%,26px,-110px) rotateY(-9deg) scale(.84); }
+  }
+  @media(max-width:680px){
+    #projects-pm.projects-section,html[data-theme="light"] #projects-pm.projects-section{ display:block !important; min-height:0 !important; padding:76px 14px 64px !important; overflow:hidden !important; }
+    #projects-pm .projects-intro{ margin-bottom:20px !important; }
+    #projects-pm .project-carousel{ padding-inline:0; }
+    #projects-pm .carousel-viewport{ height:430px; }
+    #projects-pm .project-slide{ width:100%; height:408px; }
+    #projects-pm .project-slide-cover{ height:auto; aspect-ratio:16/9; }
+    #projects-pm .project-slide.is-active{ transform:translate3d(0,0,0); }
+    #projects-pm .project-slide.is-active:hover{ transform:translate3d(0,-3px,0); }
+  }
+
+  /* Laptop viewport rhythm: each navigation destination starts cleanly below the floating bar. */
+  #skills,#projects-pm,#experience,#leadership,#education,#certifications,#contact{
+    scroll-margin-top:112px;
+  }
+  @media (min-width:681px){
+    #skills,#experience,#leadership,#education,#certifications{
+      box-sizing:border-box !important;
+      padding-top:clamp(58px,7vh,76px) !important;
+      padding-bottom:clamp(58px,7vh,78px) !important;
+    }
+    .page > section:not(.hero) .sec-title{ margin-bottom:clamp(18px,2.5vh,28px) !important; }
+    .page > section:not(.hero) .sec-title h2{
+      font-size:clamp(2.35rem,4vw,4rem) !important;
+      line-height:.96 !important;
+    }
+    #skills .skill-showcase-subtitle,
+    #experience .experience-intro,
+    #leadership .leadership-intro{ margin-bottom:clamp(20px,3vh,30px) !important; }
+    #experience .experience-card{ max-width:1080px; padding:clamp(20px,2.4vw,30px) !important; }
+    #experience .experience-content h3{ font-size:clamp(1.7rem,2.5vw,2.45rem) !important; }
+    #experience .experience-content ul{ margin-top:clamp(16px,2.4vh,24px) !important; }
+    #experience .experience-content li{ margin-bottom:clamp(10px,1.6vh,16px) !important; }
+    #leadership .leadership-gallery,
+    html[data-theme="light"] #leadership .leadership-gallery{
+      width:min(100%,1160px) !important;
+      padding-top:clamp(270px,31vw,410px) !important;
+    }
+    #leadership .leadership-photo,
+    html[data-theme="light"] #leadership .leadership-photo,
+    #leadership .leadership-gallery::before{ height:clamp(290px,33vw,430px) !important; }
+    #education .level-list{ gap:clamp(10px,1.5vh,16px) !important; }
+    #education .level-item{ min-height:0 !important; padding-top:clamp(16px,2vh,22px) !important; padding-bottom:clamp(16px,2vh,22px) !important; }
+    #certifications.certifications-section{ min-height:0 !important; }
+    #certifications .ach-grid{ gap:clamp(12px,1.8vh,18px) !important; }
+    #certifications .ach{ min-height:0 !important; padding-top:clamp(17px,2.2vh,23px) !important; padding-bottom:clamp(17px,2.2vh,23px) !important; }
+  }
+  @media (min-width:681px) and (max-height:820px){
+    #skills,#experience,#leadership,#education,#certifications{
+      padding-top:52px !important;
+      padding-bottom:54px !important;
+    }
+    .page > section:not(.hero) .sec-title h2{ font-size:clamp(2.15rem,3.6vw,3.35rem) !important; }
+    #experience .experience-intro{ max-width:760px; line-height:1.5; }
+    #experience .experience-mark{ width:112px; height:112px; }
+    #experience .experience-card{ grid-template-columns:112px minmax(0,1fr); gap:22px; }
+    #experience .experience-content li{ font-size:.88rem; line-height:1.45; }
+    #experience .experience-tags span{ padding:5px 8px; font-size:.66rem; }
+  }
+
+  /* Final contact rail: compact floating graphite capsule with evenly aligned controls. */
+  @media (min-width:601px){
+    .connect-rail,
+    html[data-theme="light"] .connect-rail{
+      box-sizing:border-box !important;
+      top:50% !important;
+      right:clamp(14px,1.5vw,24px) !important;
+      bottom:auto !important;
+      left:auto !important;
+      width:58px !important;
+      max-width:none !important;
+      margin:0 !important;
+      padding:7px !important;
+      gap:6px !important;
+      border:1px solid rgba(255,255,255,.14) !important;
+      border-radius:22px !important;
+      overflow:visible !important;
+      background:linear-gradient(155deg,rgba(43,45,47,.94),rgba(17,19,21,.96)) !important;
+      box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14) !important;
+      -webkit-backdrop-filter:blur(18px) saturate(110%) !important;
+      backdrop-filter:blur(18px) saturate(110%) !important;
+      transform:translate(18px,-50%);
+    }
+    .connect-rail.is-visible{ transform:translate(0,-50%) !important; }
+    .connect-rail.is-idle{ transform:translate(18px,-50%) !important; }
+    .connect-link,
+    html[data-theme="light"] .connect-link,
+    .connect-link:is(.linkedin,.github,.email,.whatsapp,.cv,.phone){
+      box-sizing:border-box !important;
+      flex:0 0 44px !important;
+      width:44px !important;
+      height:44px !important;
+      min-width:44px !important;
+      min-height:44px !important;
+      margin:0 !important;
+      padding:0 !important;
+      border:1px solid rgba(255,255,255,.11) !important;
+      border-radius:14px !important;
+      background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035)) !important;
+      color:#e7e9ea !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.14) !important;
+      transform:none;
+      transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease !important;
+    }
+    .connect-link svg{ width:19px !important; height:19px !important; stroke:#e7e9ea !important; stroke-width:1.75 !important; }
+    .connect-link:hover,
+    .connect-link:focus-visible{
+      border-color:rgba(255,255,255,.3) !important;
+      background:rgba(255,255,255,.15) !important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.28) !important;
+      transform:translateX(-5px) scale(1.04) !important;
+    }
+    .connect-link::after{
+      right:calc(100% + 14px) !important;
+      padding:8px 10px !important;
+      border:1px solid rgba(255,255,255,.12) !important;
+      border-radius:9px !important;
+      background:#151719 !important;
+      box-shadow:0 10px 25px rgba(0,0,0,.25) !important;
+    }
+  }
+
+  /* Leadership viewport composition: cinematic background and a complete above-the-fold frame. */
+  @media (min-width:701px){
+    .page > section.leadership-section,
+    html[data-theme="light"] .page > section.leadership-section{
+      box-sizing:border-box !important;
+      min-height:100svh !important;
+      padding:clamp(48px,6vh,70px) clamp(22px,4vw,64px) clamp(48px,6vh,70px) !important;
+      background:
+        radial-gradient(circle at 18% 24%,rgba(255,255,255,.055),transparent 28%),
+        radial-gradient(circle at 82% 76%,rgba(151,158,163,.07),transparent 30%),
+        linear-gradient(145deg,#080a0b 0%,#16191b 52%,#090b0c 100%) !important;
+      color:#f4f4f2 !important;
+    }
+    .leadership-section .sec-title,
+    .page > section.leadership-section .sec-title{ margin-bottom:12px !important; }
+    .leadership-section .sec-title h2,
+    html[data-theme="light"] .leadership-section .sec-title h2{
+      color:#f4f4f2 !important;
+      -webkit-text-fill-color:#f4f4f2 !important;
+      text-shadow:0 18px 46px rgba(0,0,0,.32) !important;
+    }
+    .leadership-section .leadership-intro,
+    html[data-theme="light"] .leadership-section .leadership-intro{
+      max-width:760px !important;
+      margin:0 auto clamp(22px,3vh,32px) !important;
+      color:#aeb3b6 !important;
+    }
+    .leadership-section .leadership-gallery,
+    html[data-theme="light"] .leadership-section .leadership-gallery{
+      position:relative !important;
+      display:block !important;
+      width:min(100%,1240px) !important;
+      height:clamp(460px,62vh,620px) !important;
+      min-height:0 !important;
+      margin:0 auto !important;
+      padding:0 !important;
+      overflow:hidden !important;
+      border:1px solid rgba(255,255,255,.2) !important;
+      border-radius:24px !important;
+      background:#111315 !important;
+      box-shadow:0 32px 80px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1) !important;
+    }
+    .leadership-section .leadership-photo,
+    html[data-theme="light"] .leadership-section .leadership-photo{
+      inset:0 !important;
+      width:100% !important;
+      height:100% !important;
+      object-fit:cover !important;
+      object-position:center 42% !important;
+      filter:saturate(.76) contrast(1.06) brightness(.78) !important;
+    }
+    .leadership-section .leadership-gallery::before{
+      inset:0 !important;
+      width:auto !important;
+      height:auto !important;
+      background:linear-gradient(to bottom,rgba(7,9,10,.03) 16%,rgba(7,9,10,.2) 48%,rgba(7,9,10,.88) 100%) !important;
+    }
+    .leadership-section .guild-list,
+    html[data-theme="light"] .leadership-section .guild-list{
+      position:absolute !important;
+      z-index:3 !important;
+      right:auto !important;
+      bottom:18px !important;
+      left:50% !important;
+      width:calc(100% - 36px) !important;
+      margin:0 !important;
+      padding:0 !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      gap:12px !important;
+      transform:translateX(-50%) !important;
+    }
+    .leadership-section .guild-item,
+    html[data-theme="light"] .leadership-section .guild-item{
+      min-height:108px !important;
+      padding:16px 18px !important;
+      border-radius:16px !important;
+      background:rgba(8,10,11,.82) !important;
+      -webkit-backdrop-filter:blur(14px) !important;
+      backdrop-filter:blur(14px) !important;
+    }
+    .leadership-section .guild-item > i{ width:46px !important; height:46px !important; border-radius:13px !important; }
+    .leadership-section .guild-event{ font-size:1rem !important; }
+    .leadership-section .guild-item p{ font-size:.8rem !important; line-height:1.4 !important; }
+  }
+  @media (min-width:701px) and (max-height:820px){
+    .page > section.leadership-section,
+    html[data-theme="light"] .page > section.leadership-section{ padding-top:42px !important; padding-bottom:42px !important; }
+    .leadership-section .leadership-gallery,
+    html[data-theme="light"] .leadership-section .leadership-gallery{ height:430px !important; }
+    .leadership-section .guild-item,
+    html[data-theme="light"] .leadership-section .guild-item{ min-height:96px !important; padding:13px 16px !important; }
+  }
+
+  /* Keep leadership photography unobstructed: cards occupy their own lower deck. */
+  @media (min-width:1101px){
+    .leadership-section .leadership-gallery,
+    html[data-theme="light"] .leadership-section .leadership-gallery{
+      height:clamp(650px,72vh,780px) !important;
+      padding-bottom:150px !important;
+    }
+    .leadership-section .leadership-photo,
+    html[data-theme="light"] .leadership-section .leadership-photo{
+      inset:0 0 150px !important;
+      height:calc(100% - 150px) !important;
+      object-fit:contain !important;
+      object-position:center !important;
+      background:#090b0c !important;
+    }
+    .leadership-section .leadership-gallery::before{
+      bottom:150px !important;
+      height:auto !important;
+      background:linear-gradient(to bottom,transparent 72%,rgba(7,9,10,.2) 100%) !important;
+    }
+    .leadership-section .guild-list,
+    html[data-theme="light"] .leadership-section .guild-list{
+      bottom:14px !important;
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+      gap:10px !important;
+    }
+    .leadership-section .guild-item,
+    html[data-theme="light"] .leadership-section .guild-item{
+      min-height:122px !important;
+      padding:14px !important;
+      grid-template-columns:42px minmax(0,1fr) !important;
+      gap:4px 11px !important;
+    }
+    .leadership-section .guild-item > i{ width:40px !important; height:40px !important; }
+    .leadership-section .guild-role{ font-size:.62rem !important; }
+    .leadership-section .guild-event{ font-size:.88rem !important; }
+    .leadership-section .guild-item p{ font-size:.7rem !important; line-height:1.35 !important; }
+  }
+  @media (min-width:701px) and (max-width:1100px){
+    .leadership-section .leadership-gallery,
+    html[data-theme="light"] .leadership-section .leadership-gallery{ height:680px !important; padding-bottom:224px !important; }
+    .leadership-section .leadership-photo,
+    html[data-theme="light"] .leadership-section .leadership-photo{
+      inset:0 0 224px !important; height:calc(100% - 224px) !important; object-fit:contain !important; object-position:center !important; background:#090b0c !important;
+    }
+    .leadership-section .leadership-gallery::before{ bottom:224px !important; height:auto !important; }
+  }
+
+  /* True section framing: navigation opens one complete section, never a split boundary. */
+  @media (min-width:681px){
+    #skills,#projects-pm,#experience,#leadership,#education,#certifications{
+      box-sizing:border-box !important;
+      min-height:100svh !important;
+      scroll-margin-top:0 !important;
+    }
+    #skills,#experience,#leadership,#education,#certifications{
+      padding-top:124px !important;
+    }
+    #certifications.certifications-section,
+    html[data-theme="light"] #certifications.certifications-section{
+      display:flex !important;
+      flex-direction:column !important;
+      justify-content:center !important;
+      padding-bottom:clamp(54px,7vh,78px) !important;
+      background-color:#0d1012 !important;
+      background-image:
+        linear-gradient(110deg,rgba(8,10,11,.9),rgba(15,17,18,.74) 50%,rgba(8,10,11,.9)),
+        url("assets/media/cer1.png") !important;
+      background-size:cover !important;
+      background-position:center !important;
+    }
+    #certifications .sec-title{ flex:0 0 auto; }
+    #certifications .ach-grid{ flex:0 0 auto; }
+  }
+  @media (min-width:681px) and (max-height:820px){
+    #skills,#experience,#leadership,#education,#certifications{ padding-top:108px !important; }
+    #certifications.certifications-section,
+    html[data-theme="light"] #certifications.certifications-section{ padding-bottom:34px !important; }
+  }
 </style>
 </head>
 <body>
@@ -6051,7 +6389,6 @@
         <div class="glass-panel panel-build" data-depth="1"><i class="fa-solid fa-code"></i><span>Development</span><small>From logic to launch</small></div>
         <div class="stage-floor"></div>
       </div>
-      <a class="hero-scroll-cue" href="#skills" aria-label="Continue to Skills"><span>Explore expertise</span><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
     </section>
 
     <section class="skill-showcase" id="skills">
@@ -6935,20 +7272,27 @@
     const requested=(hash||'').replace(/^#/,'');
     return document.getElementById(navHashAliases[requested]||requested);
   }
+  function scrollToSectionStart(section,behavior='auto'){
+    if(!section)return;
+    const top=Math.max(0,window.scrollY+section.getBoundingClientRect().top);
+    window.scrollTo({top,behavior});
+  }
   navLinks.forEach(link=>link.addEventListener('click',event=>{
     const section=resolveNavHash(link.hash);
     if(!section)return;
     event.preventDefault();
     history.pushState(null,'',link.hash);
     if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
-    section.scrollIntoView({behavior:section.id==='leadership'||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    scrollToSectionStart(section,'auto');
+    requestAnimationFrame(()=>scrollToSectionStart(section,'auto'));
   }));
   function scrollToAliasedHash(){
     if(!location.hash)return;
     const section=resolveNavHash(location.hash);
     if(!section)return;
     if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
-    section.scrollIntoView({behavior:'auto',block:'start'});
+    scrollToSectionStart(section,'auto');
+    setTimeout(()=>scrollToSectionStart(section,'auto'),180);
   }
   window.addEventListener('hashchange',scrollToAliasedHash);
   window.addEventListener('load',()=>setTimeout(scrollToAliasedHash,120));
@@ -7325,8 +7669,8 @@
       {title:'CAMY Entrepreneurs Digital Platform',category:'Professional · Business Platform',cover:'assets/media/camy-entrepreneurs-cover.webp',description:'An entrepreneur commerce and operations platform connecting selling, COD orders, stock, payouts and credit workflows.',overview:'A complete digital workspace supporting the daily entrepreneur journey and the operational teams behind fulfilment.',role:'Software Developer',responsibilities:['Developed and maintained entrepreneur selling, COD, stock, payout and credit workflows.','Translated operational requirements into interface flows, business rules and backend functionality.'],problem:'Entrepreneurs and operations teams needed one connected place to manage sales, fulfilment, inventory, earnings and credit activity.',solution:'A unified commerce platform linking the entrepreneur experience with inventory, courier, payout and administration workflows.',features:['Product selling and custom pricing','COD order management','Stock reservation and tracking','Entrepreneur earnings and payouts','Credit-stock workflows'],tech:['React','Vite','PHP','MySQL'],status:'Live professional platform',live:'https://camymarket.com/',github:'https://github.com/anulmethnula/CAMY-Entrepreneurs-DIGITAL-PLATFORM'},
       {title:'StockEasy – Stock Management System',category:'Professional · Inventory System',cover:'assets/media/stockeasy-cover.webp',description:'A practical inventory system covering purchasing, receiving, warehouse stock, quotations, customer orders and deliveries.',overview:'StockEasy brings purchasing, goods receiving, inventory, quotations, customer orders and deliveries into one connected workflow.',role:'Business Analyst & Developer',responsibilities:['Mapped supplier, purchasing, goods-receiving, stock, quotation, order and delivery processes.','Designed operational dashboards, stock controls, bulk-import safeguards and reporting flows.'],problem:'Disconnected records made it difficult to understand current stock, pending purchases, receiving activity and customer fulfilment.',solution:'A centralized inventory workflow with traceable purchasing, full or partial receiving, quotations, stock history and delivery status.',features:['PO and GRN workflow','Real-time inventory and alerts','Quotations and approvals','Customer orders and deliveries','Excel bulk operations','Role-based staff access'],tech:['React','Vite','Express','SQLite'],status:'Live professional system',live:'https://stock.supuncompanies.com',github:'https://github.com/anulmethnula/stock-management-system'},
       {title:'Supun ERP',category:'Professional · Enterprise System',cover:'assets/media/supun-erp-cover.webp',description:'An operational ERP connecting purchasing, GRN, inventory, sales, receipts and customer balances.',overview:'A database-backed ERP created around the purchasing, stock, sales and financial workflows used in daily operations.',role:'Software Developer',responsibilities:['Developed purchasing, GRN, inventory, sales, receipt and balance features.','Implemented database relationships and operational business rules.'],problem:'Operational and financial transactions required consistent processing and a dependable relationship between stock and customer balances.',solution:'A connected ERP workflow with structured records, transaction controls and operational visibility.',features:['Purchase management','GRN processing','Inventory control','Sales and receipts','Customer balances','Operational reporting'],tech:['Laravel','PHP','MariaDB','Blade','JavaScript'],status:'Active professional system',github:'https://github.com/anulmethnula/Supun-ERP'},
-      {title:'ZEVENRA Commerce Platform',category:'Professional · E-Commerce',cover:'assets/media/zevenra-commerce-cover.webp',description:'A luxury commerce platform for product discovery, checkout, pre-orders and store administration.',overview:'ZEVENRA combines a refined customer storefront with the workflows needed to operate a modern fashion commerce experience.',role:'Founder & Software Developer',responsibilities:['Owned product direction, customer journeys and platform delivery.','Built storefront, checkout, pre-order, administration and deployment workflows.'],problem:'The fashion brand needed a distinctive digital storefront and practical tools to manage product and order activity.',solution:'A responsive commerce experience connecting product presentation with checkout and administrative operations.',features:['Product discovery','Shopping cart and checkout','Pre-order workflows','Responsive storefront','Commerce administration'],tech:['React','TypeScript','Vercel'],status:'Founder-led product'},
-      {title:'ZEVENRA Hub',category:'Professional · Operations Hub',cover:'assets/media/zevenra-hub-cover.webp',description:'An internal workspace for campaign planning, launch pipelines, approvals, team tasks and shared resources.',overview:'A focused operations hub designed to keep fashion campaigns, product launches and collaborative work visible.',role:'Product Owner & Developer',responsibilities:['Defined the product roadmap and operational information architecture.','Built workflows for launches, approvals, tasks and shared content.'],problem:'Campaign tasks, approvals, assets and launch milestones were difficult to coordinate across separate tools.',solution:'A single team workspace that makes launch progress, responsibilities and content decisions visible.',features:['Campaign calendar','Launch pipeline','Team task tracking','Content approvals','Shared resources','Sales pulse'],tech:['React','TypeScript','Product Design'],status:'Product development'},
+      {title:'ZEVENRA Commerce Platform',category:'Professional · E-Commerce',cover:'assets/media/zevenra-commerce-cover.webp',description:'A luxury commerce platform for product discovery, checkout, pre-orders and store administration.',overview:'ZEVENRA combines a refined customer storefront with the workflows needed to operate a modern fashion commerce experience.',role:'Founder & Software Developer',responsibilities:['Owned product direction, customer journeys and platform delivery.','Built storefront, checkout, pre-order, administration and deployment workflows.'],problem:'The fashion brand needed a distinctive digital storefront and practical tools to manage product and order activity.',solution:'A responsive commerce experience connecting product presentation with checkout and administrative operations.',features:['Product discovery','Shopping cart and checkout','Pre-order workflows','Responsive storefront','Commerce administration'],tech:['React','TypeScript','Vercel'],status:'Founder-led product',live:'https://www.zevenra.com/'},
+      {title:'ZEVENRA Hub',category:'Professional · Operations Hub',cover:'assets/media/zevenra-hub-cover.webp',description:'An internal workspace for campaign planning, launch pipelines, approvals, team tasks and shared resources.',overview:'A focused operations hub designed to keep fashion campaigns, product launches and collaborative work visible.',role:'Product Owner & Developer',responsibilities:['Defined the product roadmap and operational information architecture.','Built workflows for launches, approvals, tasks and shared content.'],problem:'Campaign tasks, approvals, assets and launch milestones were difficult to coordinate across separate tools.',solution:'A single team workspace that makes launch progress, responsibilities and content decisions visible.',features:['Campaign calendar','Launch pipeline','Team task tracking','Content approvals','Shared resources','Sales pulse'],tech:['React','TypeScript','Product Design'],status:'Product development',live:'https://hub.zevenra.com/'},
       {title:'Anything at Supun',category:'Professional · E-Commerce',cover:'assets/media/anything-at-supun-cover.webp',description:'A responsive retail storefront redevelopment focused on discovery, cart, checkout and cross-device usability.',overview:'A modernized shopping experience for electronics, appliances and home essentials across desktop and mobile.',role:'Frontend Developer',responsibilities:['Redeveloped responsive browsing, product, cart and checkout experiences.','Improved interface hierarchy, reusable components and cross-device consistency.'],problem:'The existing retail journey needed a clearer structure and more consistent responsive experience.',solution:'A mobile-first storefront with streamlined discovery, cart and checkout flows.',features:['Responsive storefront','Category discovery','Product browsing','Cart experience','Checkout flow'],tech:['React','TypeScript','Responsive CSS'],status:'Portfolio redevelopment',github:'https://github.com/anulmethnula/anythingatsupun'},
       {title:'Supun IT Solutions',category:'Professional · Corporate Platform',cover:'assets/media/supun-it-solutions-cover.webp',description:'A company portfolio presenting business technology services, projects, team expertise and delivery capability.',overview:'The public digital presence for the IT solutions team within Supun Group of Companies.',role:'Business Analyst & Developer',responsibilities:['Structured service, project and company information around stakeholder needs.','Designed and delivered the responsive project showcase and content experience.'],problem:'The team needed a credible digital presence that explained its capabilities without exposing private operational systems.',solution:'A cinematic company portfolio with curated case studies, public links and privacy-aware project details.',features:['Project showcase carousel','Detailed project modals','Service presentation','Team profiles','Responsive interactions'],tech:['Next.js','React','TypeScript','Tailwind CSS'],status:'Live company portfolio',live:'https://it.supuncompanies.com/',github:'https://github.com/anulmethnula/Supun-IT-Solutions-Portfolio'},
       {title:'Guest & Resident Feedback System',category:'Professional · Business System',cover:'assets/media/guest-feedback-cover.webp',description:'A QR-led feedback platform with structured forms, dashboards, alerts and management insights.',overview:'A web and mobile feedback workflow designed for hospitality, residential and shared-facility environments.',role:'Business Analyst',responsibilities:['Defined functional, non-functional, data and API requirements.','Designed feedback journeys, dashboards, acceptance criteria and urgent-rating alerts.'],problem:'Feedback was difficult to collect consistently by area and convert into timely action.',solution:'A QR-based journey with secure management views, structured data and urgent feedback alerts.',features:['QR access by location','Multi-step feedback forms','Management dashboard','Urgent-rating alerts','Secure administration'],tech:['React','Firebase','Capacitor','Figma','Draw.io'],status:'Professional case study',github:'https://github.com/anulmethnula/feedback-system'},
@@ -7351,7 +7695,11 @@
       slides.forEach((slide,index)=>{ const delta=distance(index); slide.className=`project-slide ${delta===0?'is-active':delta===-1?'is-prev':delta===1?'is-next':delta<0?'is-far-prev':'is-far-next'}`; slide.tabIndex=delta===0?0:-1; slide.setAttribute('aria-hidden',Math.abs(delta)>1?'true':'false'); });
       dotButtons.forEach((dot,index)=>dot.classList.toggle('is-active',index===active));
       count.textContent=`${String(active+1).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}`;
-      dotButtons[active]?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'nearest',inline:'center'});
+      const activeDot=dotButtons[active];
+      if(activeDot){
+        const dotLeft=activeDot.offsetLeft-(dots.clientWidth-activeDot.offsetWidth)/2;
+        dots.scrollTo({left:Math.max(0,dotLeft),behavior:reduced.matches?'auto':'smooth'});
+      }
     };
     const goTo=index=>{ active=(index+projects.length)%projects.length; render(); restartAuto(); };
     const step=direction=>goTo(active+direction);
