@@ -17,6 +17,7 @@ for (const [index, match] of [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\
 
 const references = [...html.matchAll(/(?:src|href)=["']([^"'#?]+)["']/gi)]
   .map((match) => match[1])
+  .filter((value) => !value.includes('${'))
   .filter((value) => !/^(?:[a-z]+:|\/\/)/i.test(value));
 
 for (const reference of new Set(references)) {

@@ -4845,7 +4845,7 @@
   .leadership-section .sec-title,
   .page > section.leadership-section .sec-title{
     display:block; max-width:1000px; margin:0 auto 16px; text-align:center;
-    opacity:0; translate:0 22px;
+    opacity:1; translate:0 0;
   }
   .leadership-section .leadership-eyebrow{ display:none !important; }
   .leadership-section .sec-title h2,
@@ -4859,7 +4859,7 @@
   .leadership-intro{
     max-width:760px; margin:0 auto clamp(36px,4vw,52px);
     color:#696969 !important; font-size:clamp(1rem,1.2vw,1.18rem); line-height:1.6; text-align:center;
-    opacity:0; translate:0 16px;
+    opacity:1; translate:0 0;
   }
   .leadership-gallery,
   html[data-theme="light"] .leadership-gallery{
@@ -4868,7 +4868,7 @@
     border:2px solid #000000 !important; border-radius:28px;
     outline:0; background:#000000;
     box-shadow:0 20px 45px rgba(0,0,0,.10) !important;
-    clip-path:inset(0 0 100% 0 round 28px);
+    clip-path:none;
   }
   .leadership-photo,
   html[data-theme="light"] .leadership-photo{
@@ -4898,7 +4898,7 @@
     background:rgba(0,0,0,.88) !important;
     box-shadow:0 16px 35px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.10) !important;
     -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
-    opacity:0; translate:0 18px;
+    opacity:1; translate:0 0;
     transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,border-color .28s ease;
   }
   .leadership-section .guild-item::before{
@@ -4959,7 +4959,7 @@
     .leadership-intro{ margin-bottom:30px; padding-inline:6px; }
     .leadership-gallery,html[data-theme="light"] .leadership-gallery{
       height:auto; overflow:visible; padding-top:min(68vw,390px); border-radius:24px;
-      clip-path:inset(0 0 100% 0 round 24px);
+      clip-path:none;
     }
     .leadership-photo,html[data-theme="light"] .leadership-photo{ height:min(68vw,390px); border-radius:22px 22px 0 0; }
     .leadership-gallery::before{ height:min(68vw,390px); }
@@ -5749,6 +5749,41 @@
     .contact-final-btn,.footer-scroll-top{ transition:none; }
   }
 
+  /* Featured projects — monochrome three-card perspective carousel. */
+  .projects-section .quest-grid[hidden]{ display:none !important; }
+  .projects-section{ overflow:hidden; }
+  .project-carousel{ position:relative; width:min(100%,1440px); margin:0 auto; padding:10px 58px 0; color:#f4f4f2; }
+  .carousel-viewport{ position:relative; height:590px; outline:none; perspective:1600px; perspective-origin:50% 45%; touch-action:pan-y; }
+  .carousel-viewport:focus-visible{ border-radius:28px; outline:2px solid rgba(225,229,231,.72); outline-offset:5px; }
+  .carousel-stage{ position:absolute; inset:0; transform-style:preserve-3d; }
+  .carousel-stage::after{ content:""; position:absolute; z-index:-1; right:12%; bottom:20px; left:12%; height:62px; border-radius:50%; background:rgba(210,215,218,.12); filter:blur(32px); }
+  .project-slide{ position:absolute; top:0; left:50%; display:flex; flex-direction:column; width:min(44%,570px); height:550px; overflow:hidden; border:1px solid rgba(255,255,255,.15); border-radius:28px; background:linear-gradient(145deg,#1b1e20,#0e1011 75%); box-shadow:0 30px 80px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.1); cursor:pointer; transform-style:preserve-3d; opacity:0; pointer-events:none; transition:transform .64s cubic-bezier(.2,.76,.22,1),opacity .42s ease,filter .5s ease,box-shadow .4s ease; will-change:transform,opacity; }
+  .project-slide.is-active{ z-index:4; opacity:1; pointer-events:auto; transform:translate3d(-50%,0,100px) rotateY(0) scale(1); filter:none; }
+  .project-slide.is-prev{ z-index:2; opacity:.72; pointer-events:auto; transform:translate3d(-127%,28px,-90px) rotateY(10deg) scale(.88); filter:brightness(.68) saturate(.7); }
+  .project-slide.is-next{ z-index:2; opacity:.72; pointer-events:auto; transform:translate3d(27%,28px,-90px) rotateY(-10deg) scale(.88); filter:brightness(.68) saturate(.7); }
+  .project-slide.is-far-prev{ z-index:1; opacity:0; transform:translate3d(-165%,50px,-180px) rotateY(14deg) scale(.78); }
+  .project-slide.is-far-next{ z-index:1; opacity:0; transform:translate3d(65%,50px,-180px) rotateY(-14deg) scale(.78); }
+  .project-slide:hover{ border-color:rgba(255,255,255,.3); }.project-slide.is-active:hover{ transform:translate3d(-50%,-7px,105px) rotateY(0) scale(1.008); box-shadow:0 38px 95px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.13); }
+  .project-slide-cover{ position:relative; flex:0 0 auto; width:calc(100% - 20px); aspect-ratio:16/9; margin:10px 10px 0; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:20px; background:#090a0b; }
+  .project-slide-cover::after{ content:""; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 55%,rgba(6,7,8,.44)); pointer-events:none; }
+  .project-slide-cover img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .55s cubic-bezier(.2,.75,.2,1),filter .4s ease; }.project-slide.is-active:hover .project-slide-cover img{ transform:scale(1.035); filter:contrast(1.04); }
+  .project-slide-body{ position:relative; display:flex; flex:1; flex-direction:column; min-height:0; padding:20px 23px 22px; }
+  .project-slide-category{ align-self:flex-start; margin:0 0 12px; padding:6px 10px; border:1px solid rgba(255,255,255,.18); border-radius:999px; background:rgba(255,255,255,.06); color:#cbd0d3; font-size:.63rem; font-weight:750; letter-spacing:.12em; line-height:1; text-transform:uppercase; }
+  .project-slide h3{ margin:0; color:#f4f4f2; font-family:var(--font-display); font-size:clamp(1.45rem,2vw,2rem); font-weight:650; line-height:1.12; letter-spacing:-.035em; }
+  .project-slide p{ display:-webkit-box; margin:10px 50px 0 0; overflow:hidden; color:#aeb2b5; font-size:.91rem; line-height:1.55; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .project-slide-open{ position:absolute; right:22px; bottom:22px; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.18); border-radius:50%; background:linear-gradient(145deg,#f4f4f2,#aeb3b7); color:#101214; box-shadow:0 12px 28px rgba(0,0,0,.32); transition:transform .25s ease; }.project-slide:hover .project-slide-open{ transform:rotate(-8deg) scale(1.06); }
+  .carousel-control{ position:absolute; z-index:8; top:46%; display:grid; place-items:center; width:50px; height:50px; border:1px solid rgba(255,255,255,.18); border-radius:50%; background:rgba(18,20,21,.88); color:#ececea; box-shadow:0 14px 34px rgba(0,0,0,.38); backdrop-filter:blur(14px); cursor:pointer; transition:transform .22s ease,background-color .22s ease,color .22s ease; }.carousel-control:hover{ transform:scale(1.07); background:#ececea; color:#111315; }.carousel-prev{ left:4px; }.carousel-next{ right:4px; }
+  .carousel-footer{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:22px; min-height:44px; }.carousel-hint{ justify-self:start; margin:0; color:#777d81; font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; }.carousel-hint i{ margin-right:7px; }.carousel-dots{ display:flex; align-items:center; justify-content:center; gap:7px; max-width:min(62vw,560px); padding:8px; overflow-x:auto; scrollbar-width:none; }.carousel-dots::-webkit-scrollbar{ display:none; }.carousel-dot{ flex:0 0 auto; width:7px; height:7px; padding:0; border:0; border-radius:9px; background:#555a5e; cursor:pointer; transition:width .28s ease,background-color .28s ease; }.carousel-dot.is-active{ width:26px; background:#e1e4e5; }.carousel-count{ justify-self:end; color:#b8bdc0; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em; }
+  .project-modal{ position:fixed; z-index:3000; inset:0; display:grid; place-items:center; padding:20px; visibility:hidden; opacity:0; transition:opacity .28s ease,visibility 0s linear .28s; }.project-modal.is-open{ visibility:visible; opacity:1; transition-delay:0s; }.project-modal-backdrop{ position:absolute; inset:0; background:rgba(4,5,6,.8); backdrop-filter:blur(16px); }
+  .project-modal-dialog{ position:relative; width:min(1100px,100%); max-height:min(92vh,920px); overflow:auto; border:1px solid rgba(255,255,255,.17); border-radius:30px; background:#121415; color:#efefed; box-shadow:0 40px 120px rgba(0,0,0,.72); opacity:0; transform:translateY(28px) scale(.975); transition:transform .34s cubic-bezier(.2,.75,.2,1),opacity .28s ease; scrollbar-width:thin; scrollbar-color:#555 #181a1b; }.project-modal.is-open .project-modal-dialog{ opacity:1; transform:none; }
+  .project-modal-close{ position:absolute; z-index:5; top:18px; right:18px; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.24); border-radius:50%; background:rgba(12,14,15,.78); color:#fff; backdrop-filter:blur(12px); cursor:pointer; transition:transform .25s ease,background-color .25s ease; }.project-modal-close:hover{ transform:rotate(90deg); background:#f1f1ef; color:#111; }
+  .project-modal-hero{ position:relative; min-height:370px; aspect-ratio:16/6.8; overflow:hidden; border-radius:29px 29px 0 0; background:#08090a; }.project-modal-hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top,#121415 1%,rgba(18,20,21,.12) 72%); }.project-modal-hero img{ width:100%; height:100%; object-fit:cover; }.project-modal-hero-copy{ position:absolute; z-index:2; right:38px; bottom:30px; left:38px; }.project-modal-hero-copy span{ display:inline-flex; padding:6px 10px; border:1px solid rgba(255,255,255,.25); border-radius:999px; background:rgba(10,12,13,.54); color:#e1e4e5; font-size:.65rem; font-weight:750; letter-spacing:.12em; text-transform:uppercase; backdrop-filter:blur(10px); }.project-modal-hero-copy h3{ max-width:850px; margin:13px 0 5px; color:#fff; font-family:var(--font-display); font-size:clamp(2rem,4.5vw,3.75rem); line-height:1; letter-spacing:-.045em; }.project-modal-hero-copy p{ margin:0; color:#c6cacc; font-size:.82rem; font-weight:650; letter-spacing:.07em; text-transform:uppercase; }
+  .project-modal-body{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr); gap:34px; padding:34px 38px 42px; }.project-modal-body section{ padding:0 0 25px; border-bottom:1px solid rgba(255,255,255,.09); }.project-modal-body section + section{ padding-top:25px; }.project-modal-body h4{ margin:0 0 10px; color:#f1f1ef; font-size:.74rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }.project-modal-body p,.project-modal-body li{ color:#aeb2b5; font-size:.93rem; line-height:1.7; }.project-modal-body p{ margin:0; }.project-modal-body ul{ display:grid; gap:8px; margin:0; padding:0; list-style:none; }.project-modal-body li{ position:relative; padding-left:18px; }.project-modal-body li::before{ content:""; position:absolute; top:.72em; left:0; width:6px; height:6px; border-radius:50%; background:#cbd0d3; box-shadow:0 0 0 4px rgba(203,208,211,.08); }.project-modal-aside{ align-self:start; padding:24px; border:1px solid rgba(255,255,255,.1); border-radius:22px; background:rgba(255,255,255,.035); }.project-modal-aside section:last-of-type{ border-bottom:0; }.project-modal-tech{ display:flex; flex-wrap:wrap; gap:8px; }.project-modal-tech span{ padding:7px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px; background:#1b1e20; color:#cbd0d3; font-size:.69rem; font-weight:650; }.project-modal-actions{ display:grid; gap:9px; margin-top:22px; }.project-modal-link{ display:flex; align-items:center; justify-content:space-between; min-height:46px; padding:0 15px; border:1px solid rgba(255,255,255,.16); border-radius:13px; color:#e9e9e7; font-size:.78rem; font-weight:750; text-decoration:none; transition:transform .2s ease,background-color .2s ease,color .2s ease; }.project-modal-link:hover{ transform:translateY(-2px); background:#ececea; color:#111315; }
+  body.project-modal-open{ overflow:hidden; }
+  @media(max-width:980px){ .project-carousel{ padding-inline:46px; }.carousel-viewport{ height:555px; }.project-slide{ width:min(58%,540px); height:520px; }.project-slide.is-prev{ transform:translate3d(-116%,30px,-90px) rotateY(9deg) scale(.86); }.project-slide.is-next{ transform:translate3d(16%,30px,-90px) rotateY(-9deg) scale(.86); }.project-modal-body{ grid-template-columns:1fr; }.project-modal-aside{ position:static; } }
+  @media(max-width:680px){ .projects-section{ padding-inline:0 !important; }.projects-section .sec-title,.projects-section .projects-intro{ padding-inline:18px; }.project-carousel{ padding:4px 14px 0; }.carousel-viewport{ height:510px; }.project-slide{ top:0; left:0; width:100%; height:480px; border-radius:23px; }.project-slide.is-active{ transform:translate3d(0,0,0); }.project-slide.is-prev{ opacity:0; transform:translate3d(-55px,10px,-80px) scale(.94); pointer-events:none; }.project-slide.is-next{ opacity:0; transform:translate3d(55px,10px,-80px) scale(.94); pointer-events:none; }.project-slide.is-active:hover{ transform:translate3d(0,-3px,0); }.project-slide-cover{ border-radius:16px; }.project-slide-body{ padding:17px 18px 19px; }.project-slide h3{ font-size:1.45rem; }.project-slide p{ font-size:.86rem; }.carousel-control{ top:43%; width:42px; height:42px; }.carousel-prev{ left:5px; }.carousel-next{ right:5px; }.carousel-footer{ grid-template-columns:auto 1fr auto; gap:7px; }.carousel-hint{ display:none; }.carousel-dots{ justify-content:flex-start; max-width:64vw; }.project-modal{ padding:0; }.project-modal-dialog{ width:100%; max-height:100svh; border-radius:0; }.project-modal-hero{ min-height:285px; aspect-ratio:auto; border-radius:0; }.project-modal-hero-copy{ right:20px; bottom:22px; left:20px; }.project-modal-body{ gap:25px; padding:25px 20px 34px; }.project-modal-aside{ padding:20px; } }
+  @media(prefers-reduced-motion:reduce){ .project-slide,.project-slide-cover img,.project-modal,.project-modal-dialog,.project-modal-close,.carousel-dot{ transition:none !important; }.project-slide.is-active:hover{ transform:translate3d(-50%,0,100px); } }
+
   /* Cinematic 3D hero — isolated from the portfolio sections below. */
   .page > section.hero,
   html[data-theme="light"] .page > section.hero{
@@ -5832,6 +5867,82 @@
   @media (max-width:420px){ .hero-copy h1{ font-size:clamp(3.25rem,17.5vw,4.35rem); }.hero-actions{ max-width:310px; }.hero-button{ flex:1 1 auto; }.hero-stage{ right:-18%; width:84%; opacity:.7; } }
   @media (prefers-reduced-motion:reduce){
     .hero-copy,.hero-stage,.metal-sculpture,.portrait-aura,.hero-portrait,.glass-panel{ transform:none !important; animation:none !important; }.hero-copy .glyph,.hero-kicker,.hero-title,.hero p.blurb,.hero-actions{ opacity:1 !important; transform:none !important; animation:none !important; }.hero-scroll-cue i{ animation:none; }
+  }
+
+  /* Leadership visibility repair: stable document flow with no reveal dependency. */
+  .page > section.leadership-section,
+  html[data-theme="light"] .page > section.leadership-section{
+    display:block !important; min-height:0 !important; padding:clamp(78px,8vw,112px) clamp(18px,4vw,64px) clamp(86px,9vw,124px) !important;
+    overflow:hidden !important; background:#f4f4f2 !important; color:#111315 !important;
+  }
+  .leadership-section .sec-title,.leadership-section .leadership-intro{ display:block !important; opacity:1 !important; visibility:visible !important; translate:none !important; transform:none !important; animation:none !important; }
+  .leadership-section .sec-title h2,html[data-theme="light"] .leadership-section .sec-title h2{ color:#111315 !important; -webkit-text-fill-color:#111315 !important; }
+  .leadership-section .leadership-intro{ color:#656a6d !important; }
+  .leadership-gallery,html[data-theme="light"] .leadership-gallery{
+    position:relative !important; display:block !important; width:min(100%,1280px) !important; height:auto !important; min-height:0 !important;
+    margin:0 auto !important; padding:clamp(330px,39vw,520px) 20px 20px !important; overflow:hidden !important;
+    border:1px solid rgba(17,19,21,.16) !important; border-radius:26px !important; background:#111315 !important;
+    clip-path:none !important; opacity:1 !important; visibility:visible !important; translate:none !important; transform:none !important; animation:none !important;
+  }
+  .leadership-photo,html[data-theme="light"] .leadership-photo{ position:absolute !important; z-index:0 !important; inset:0 0 auto !important; display:block !important; width:100% !important; height:clamp(350px,42vw,550px) !important; border-radius:0 !important; object-fit:cover !important; object-position:center !important; }
+  .leadership-photo.is-active{ z-index:1 !important; opacity:1 !important; visibility:visible !important; }
+  .leadership-gallery::before{ z-index:2 !important; height:clamp(350px,42vw,550px) !important; background:linear-gradient(to bottom,transparent 38%,rgba(17,19,21,.3) 72%,#111315 100%) !important; }
+  .leadership-section .guild-list,html[data-theme="light"] .leadership-section .guild-list{
+    position:relative !important; z-index:3 !important; left:auto !important; bottom:auto !important; display:grid !important;
+    width:100% !important; margin:0 !important; padding:0 !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:14px !important;
+    background:transparent !important; opacity:1 !important; visibility:visible !important; translate:none !important; transform:none !important; animation:none !important;
+  }
+  .leadership-section .guild-item,html[data-theme="light"] .leadership-section .guild-item{
+    display:grid !important; opacity:1 !important; visibility:visible !important; translate:none !important; animation:none !important;
+  }
+  .leadership-section .guild-item > *{ opacity:1 !important; visibility:visible !important; transform:none !important; animation:none !important; }
+  @media(max-width:700px){
+    .page > section.leadership-section,html[data-theme="light"] .page > section.leadership-section{ padding:68px 14px 78px !important; }
+    .leadership-gallery,html[data-theme="light"] .leadership-gallery{ padding:clamp(220px,67vw,330px) 12px 12px !important; border-radius:20px !important; }
+    .leadership-photo,html[data-theme="light"] .leadership-photo,.leadership-gallery::before{ height:clamp(235px,72vw,350px) !important; }
+    .leadership-section .guild-list,html[data-theme="light"] .leadership-section .guild-list{ grid-template-columns:1fr !important; gap:10px !important; }
+    .leadership-section .guild-item,html[data-theme="light"] .leadership-section .guild-item{ grid-template-columns:44px minmax(0,1fr) !important; padding:16px !important; border-radius:15px !important; }
+    .leadership-section .guild-item > i{ width:42px !important; height:42px !important; border-radius:11px !important; }
+  }
+  @media(max-width:600px){ .connect-rail{ display:none !important; } }
+
+  /* Final Featured Projects art direction: graphite, aligned and motion-forward. */
+  .page > section.projects-section,
+  html[data-theme="light"] .page > section.projects-section{
+    position:relative; isolation:isolate; padding-top:clamp(92px,8vw,122px) !important; padding-bottom:clamp(86px,8vw,118px) !important;
+    background:
+      radial-gradient(circle at 50% 38%,rgba(203,209,213,.12),transparent 28%),
+      linear-gradient(145deg,#080a0b 0%,#141719 48%,#090b0c 100%) !important;
+    color:#f4f4f2 !important;
+  }
+  .projects-section::before{ content:""; position:absolute; z-index:-1; inset:0; display:block !important; background:linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px); background-size:74px 74px; mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent); pointer-events:none; }
+  .projects-section .sec-title h2,html[data-theme="light"] .projects-section .sec-title h2{ color:#f5f5f3 !important; -webkit-text-fill-color:#f5f5f3 !important; text-shadow:0 18px 48px rgba(0,0,0,.38) !important; }
+  .projects-section .sec-title .bracket{ color:#aeb4b8 !important; }
+  .projects-section .projects-intro,html[data-theme="light"] .projects-section .projects-intro{ max-width:720px; margin-bottom:44px; color:#9da3a7 !important; }
+  .project-carousel{ width:min(100%,1380px); padding:0 72px; }
+  .carousel-viewport{ height:548px; perspective:1850px; perspective-origin:50% 42%; }
+  .carousel-stage{ opacity:0; transform:translateY(34px) scale(.97); transition:opacity .7s ease,transform .8s cubic-bezier(.16,.82,.24,1); }
+  .project-carousel.is-ready .carousel-stage{ opacity:1; transform:none; }
+  .project-slide{ width:min(42%,550px); height:510px; border-color:rgba(226,230,232,.16); border-radius:25px; background:linear-gradient(150deg,#24282b 0%,#111315 56%,#090b0c 100%); box-shadow:0 30px 85px rgba(0,0,0,.62),inset 0 1px rgba(255,255,255,.11); transition:transform .72s cubic-bezier(.18,.82,.22,1),opacity .48s ease,filter .58s ease,box-shadow .45s ease,border-color .35s ease; }
+  .project-slide::after{ content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.055) 48%,transparent 70%); transform:translateX(-120%); transition:transform .9s cubic-bezier(.2,.72,.2,1); pointer-events:none; }.project-slide.is-active:hover::after{ transform:translateX(120%); }
+  .project-slide.is-active{ transform:translate3d(-50%,0,125px) rotateY(0) scale(1); border-color:rgba(232,235,237,.28); box-shadow:0 42px 110px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.06),inset 0 1px rgba(255,255,255,.14); }
+  .project-slide.is-prev{ opacity:.5; transform:translate3d(-129%,34px,-125px) rotateY(12deg) scale(.84); filter:grayscale(.34) brightness(.58); }
+  .project-slide.is-next{ opacity:.5; transform:translate3d(29%,34px,-125px) rotateY(-12deg) scale(.84); filter:grayscale(.34) brightness(.58); }
+  .project-slide.is-active:hover{ transform:translate3d(-50%,-8px,132px) scale(1.008); }
+  .project-slide-cover{ width:calc(100% - 18px); margin:9px 9px 0; border-radius:17px; border-color:rgba(255,255,255,.14); }
+  .project-slide-body{ padding:18px 22px 20px; }
+  .project-slide-category{ margin-bottom:11px; border-color:rgba(222,226,228,.2); background:rgba(222,226,228,.07); color:#cbd0d3; }
+  .project-slide h3{ color:#f4f4f2 !important; font-size:clamp(1.4rem,1.75vw,1.8rem); min-height:0; }
+  .project-slide p{ margin-top:9px; color:#aeb3b6 !important; font-size:.87rem; -webkit-line-clamp:2; }
+  .project-slide-open{ right:20px; bottom:19px; width:42px; height:42px; }
+  .carousel-control{ top:43%; border-color:rgba(230,233,235,.2); background:rgba(17,19,21,.92); color:#f3f3f1; box-shadow:0 18px 46px rgba(0,0,0,.55); }
+  .carousel-prev{ left:14px; }.carousel-next{ right:14px; }
+  .carousel-footer{ margin-top:2px; }.carousel-hint,.carousel-count{ color:#858c90; }.carousel-dot{ background:#454a4e; }.carousel-dot.is-active{ background:#e4e7e8; box-shadow:0 0 16px rgba(226,230,232,.28); }
+  body.projects-in-view .connect-rail{ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+  @media(max-width:980px){ .project-carousel{ padding-inline:52px; }.project-slide{ width:min(58%,520px); }.project-slide.is-prev{ transform:translate3d(-116%,36px,-120px) rotateY(10deg) scale(.82); }.project-slide.is-next{ transform:translate3d(16%,36px,-120px) rotateY(-10deg) scale(.82); } }
+  @media(max-width:680px){
+    .page > section.projects-section,html[data-theme="light"] .page > section.projects-section{ padding-top:72px !important; padding-bottom:78px !important; }
+    .project-carousel{ padding-inline:14px; }.carousel-viewport{ height:478px; }.project-slide{ width:100%; height:450px; border-radius:21px; }.project-slide.is-active{ transform:translate3d(0,0,0); }.project-slide.is-active:hover{ transform:translate3d(0,-3px,0); }.project-slide.is-prev{ transform:translate3d(-45px,12px,-80px) scale(.94); }.project-slide.is-next{ transform:translate3d(45px,12px,-80px) scale(.94); }.project-slide-cover{ border-radius:14px; }.project-slide-body{ padding:15px 17px 18px; }.project-slide h3{ font-size:1.3rem; }.project-slide p{ margin-right:44px; font-size:.82rem; }.carousel-control{ top:40%; }.carousel-footer{ margin-top:4px; }
   }
 </style>
 </head>
@@ -5962,7 +6073,7 @@
     <section class="projects-section" id="projects-pm">
       <div class="sec-title"><span class="bracket">[02] PORTFOLIO</span><h2>Featured Projects</h2></div>
       <p class="projects-intro">Professional and academic systems shaped through business analysis, project coordination and hands-on development.</p>
-      <div class="quest-grid">
+      <div class="quest-grid" hidden>
         <div class="project-card-reveal"><div class="quest-card">
           <span class="project-type">Professional</span><div class="project-media"><img src="assets/media/camy-entrepreneurs-cover.webp" alt="CAMY Entrepreneurs commerce operations dashboard" width="1600" height="900" loading="lazy"></div>
           <div class="project-content">
@@ -6095,6 +6206,34 @@
           <span class="project-type">Academic</span><div class="project-media"><img src="assets/media/hotel-management-cover.webp" alt="Hotel booking and administration system interface" width="1600" height="900" loading="lazy"></div>
           <div class="project-content"><h3>Hotel Management System</h3><div class="quest-meta">Web Technologies | MySQL &bull; Team of 4</div><div class="project-role">Business Analyst</div><ul><li>Modeled booking and administration requirements with use-case, class, sequence and ER diagrams.</li><li>Specified customer booking and admin workflows for a structured MySQL-backed solution.</li></ul></div>
         </div></div>
+      </div>
+      <div class="project-carousel" id="projectCarousel" aria-roledescription="carousel" aria-label="Featured projects">
+        <button class="carousel-control carousel-prev" type="button" aria-label="Previous project"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <div class="carousel-viewport" tabindex="0" aria-live="polite">
+          <div class="carousel-stage" id="projectCarouselStage"></div>
+        </div>
+        <button class="carousel-control carousel-next" type="button" aria-label="Next project"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+        <div class="carousel-footer"><p class="carousel-hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> Swipe or use arrow keys</p><div class="carousel-dots" id="projectCarouselDots" aria-label="Choose a project"></div><span class="carousel-count" id="projectCarouselCount"></span></div>
+      </div>
+      <div class="project-modal" id="projectModal" aria-hidden="true">
+        <div class="project-modal-backdrop" data-project-close></div>
+        <article class="project-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" tabindex="-1">
+          <button class="project-modal-close" type="button" data-project-close aria-label="Close project details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+          <div class="project-modal-hero"><img id="projectModalCover" src="" alt=""><div class="project-modal-hero-copy"><span id="projectModalCategory"></span><h3 id="projectModalTitle"></h3><p id="projectModalStatus"></p></div></div>
+          <div class="project-modal-body">
+            <div class="project-modal-main">
+              <section><h4>Project overview</h4><p id="projectModalOverview"></p></section>
+              <section><h4>Business problem</h4><p id="projectModalProblem"></p></section>
+              <section><h4>Solution</h4><p id="projectModalSolution"></p></section>
+              <section><h4>My role &amp; responsibilities</h4><p id="projectModalRole"></p><ul id="projectModalResponsibilities"></ul></section>
+            </div>
+            <aside class="project-modal-aside">
+              <section><h4>Key features</h4><ul id="projectModalFeatures"></ul></section>
+              <section><h4>Technology stack</h4><div class="project-modal-tech" id="projectModalTech"></div></section>
+              <div class="project-modal-actions" id="projectModalActions"></div>
+            </aside>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -6801,13 +6940,18 @@
     if(!section)return;
     event.preventDefault();
     history.pushState(null,'',link.hash);
-    section.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
+    section.scrollIntoView({behavior:section.id==='leadership'||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   }));
   function scrollToAliasedHash(){
-    if(!navHashAliases[location.hash.slice(1)])return;
-    resolveNavHash(location.hash)?.scrollIntoView({behavior:'auto'});
+    if(!location.hash)return;
+    const section=resolveNavHash(location.hash);
+    if(!section)return;
+    if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
+    section.scrollIntoView({behavior:'auto',block:'start'});
   }
   window.addEventListener('hashchange',scrollToAliasedHash);
+  window.addEventListener('load',()=>setTimeout(scrollToAliasedHash,120));
   function updateNavState(){
     topbar.classList.toggle('is-scrolled',window.scrollY>24);
     const scrollable=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
@@ -7167,6 +7311,80 @@
       game.style.setProperty('--gx','50%'); game.style.setProperty('--gy','50%');
       game.style.setProperty('--grx','0deg'); game.style.setProperty('--gry','0deg');
     },{passive:true});
+  })();
+
+  // Featured Projects: dependency-free 3D carousel and accessible details modal.
+  (()=>{
+    const root=document.getElementById('projectCarousel');
+    const stage=document.getElementById('projectCarouselStage');
+    const dots=document.getElementById('projectCarouselDots');
+    const count=document.getElementById('projectCarouselCount');
+    const modal=document.getElementById('projectModal');
+    if(!root||!stage||!dots||!count||!modal) return;
+    const projects=[
+      {title:'CAMY Entrepreneurs Digital Platform',category:'Professional · Business Platform',cover:'assets/media/camy-entrepreneurs-cover.webp',description:'An entrepreneur commerce and operations platform connecting selling, COD orders, stock, payouts and credit workflows.',overview:'A complete digital workspace supporting the daily entrepreneur journey and the operational teams behind fulfilment.',role:'Software Developer',responsibilities:['Developed and maintained entrepreneur selling, COD, stock, payout and credit workflows.','Translated operational requirements into interface flows, business rules and backend functionality.'],problem:'Entrepreneurs and operations teams needed one connected place to manage sales, fulfilment, inventory, earnings and credit activity.',solution:'A unified commerce platform linking the entrepreneur experience with inventory, courier, payout and administration workflows.',features:['Product selling and custom pricing','COD order management','Stock reservation and tracking','Entrepreneur earnings and payouts','Credit-stock workflows'],tech:['React','Vite','PHP','MySQL'],status:'Live professional platform',live:'https://camymarket.com/',github:'https://github.com/anulmethnula/CAMY-Entrepreneurs-DIGITAL-PLATFORM'},
+      {title:'StockEasy – Stock Management System',category:'Professional · Inventory System',cover:'assets/media/stockeasy-cover.webp',description:'A practical inventory system covering purchasing, receiving, warehouse stock, quotations, customer orders and deliveries.',overview:'StockEasy brings purchasing, goods receiving, inventory, quotations, customer orders and deliveries into one connected workflow.',role:'Business Analyst & Developer',responsibilities:['Mapped supplier, purchasing, goods-receiving, stock, quotation, order and delivery processes.','Designed operational dashboards, stock controls, bulk-import safeguards and reporting flows.'],problem:'Disconnected records made it difficult to understand current stock, pending purchases, receiving activity and customer fulfilment.',solution:'A centralized inventory workflow with traceable purchasing, full or partial receiving, quotations, stock history and delivery status.',features:['PO and GRN workflow','Real-time inventory and alerts','Quotations and approvals','Customer orders and deliveries','Excel bulk operations','Role-based staff access'],tech:['React','Vite','Express','SQLite'],status:'Live professional system',live:'https://stock.supuncompanies.com',github:'https://github.com/anulmethnula/stock-management-system'},
+      {title:'Supun ERP',category:'Professional · Enterprise System',cover:'assets/media/supun-erp-cover.webp',description:'An operational ERP connecting purchasing, GRN, inventory, sales, receipts and customer balances.',overview:'A database-backed ERP created around the purchasing, stock, sales and financial workflows used in daily operations.',role:'Software Developer',responsibilities:['Developed purchasing, GRN, inventory, sales, receipt and balance features.','Implemented database relationships and operational business rules.'],problem:'Operational and financial transactions required consistent processing and a dependable relationship between stock and customer balances.',solution:'A connected ERP workflow with structured records, transaction controls and operational visibility.',features:['Purchase management','GRN processing','Inventory control','Sales and receipts','Customer balances','Operational reporting'],tech:['Laravel','PHP','MariaDB','Blade','JavaScript'],status:'Active professional system',github:'https://github.com/anulmethnula/Supun-ERP'},
+      {title:'ZEVENRA Commerce Platform',category:'Professional · E-Commerce',cover:'assets/media/zevenra-commerce-cover.webp',description:'A luxury commerce platform for product discovery, checkout, pre-orders and store administration.',overview:'ZEVENRA combines a refined customer storefront with the workflows needed to operate a modern fashion commerce experience.',role:'Founder & Software Developer',responsibilities:['Owned product direction, customer journeys and platform delivery.','Built storefront, checkout, pre-order, administration and deployment workflows.'],problem:'The fashion brand needed a distinctive digital storefront and practical tools to manage product and order activity.',solution:'A responsive commerce experience connecting product presentation with checkout and administrative operations.',features:['Product discovery','Shopping cart and checkout','Pre-order workflows','Responsive storefront','Commerce administration'],tech:['React','TypeScript','Vercel'],status:'Founder-led product'},
+      {title:'ZEVENRA Hub',category:'Professional · Operations Hub',cover:'assets/media/zevenra-hub-cover.webp',description:'An internal workspace for campaign planning, launch pipelines, approvals, team tasks and shared resources.',overview:'A focused operations hub designed to keep fashion campaigns, product launches and collaborative work visible.',role:'Product Owner & Developer',responsibilities:['Defined the product roadmap and operational information architecture.','Built workflows for launches, approvals, tasks and shared content.'],problem:'Campaign tasks, approvals, assets and launch milestones were difficult to coordinate across separate tools.',solution:'A single team workspace that makes launch progress, responsibilities and content decisions visible.',features:['Campaign calendar','Launch pipeline','Team task tracking','Content approvals','Shared resources','Sales pulse'],tech:['React','TypeScript','Product Design'],status:'Product development'},
+      {title:'Anything at Supun',category:'Professional · E-Commerce',cover:'assets/media/anything-at-supun-cover.webp',description:'A responsive retail storefront redevelopment focused on discovery, cart, checkout and cross-device usability.',overview:'A modernized shopping experience for electronics, appliances and home essentials across desktop and mobile.',role:'Frontend Developer',responsibilities:['Redeveloped responsive browsing, product, cart and checkout experiences.','Improved interface hierarchy, reusable components and cross-device consistency.'],problem:'The existing retail journey needed a clearer structure and more consistent responsive experience.',solution:'A mobile-first storefront with streamlined discovery, cart and checkout flows.',features:['Responsive storefront','Category discovery','Product browsing','Cart experience','Checkout flow'],tech:['React','TypeScript','Responsive CSS'],status:'Portfolio redevelopment',github:'https://github.com/anulmethnula/anythingatsupun'},
+      {title:'Supun IT Solutions',category:'Professional · Corporate Platform',cover:'assets/media/supun-it-solutions-cover.webp',description:'A company portfolio presenting business technology services, projects, team expertise and delivery capability.',overview:'The public digital presence for the IT solutions team within Supun Group of Companies.',role:'Business Analyst & Developer',responsibilities:['Structured service, project and company information around stakeholder needs.','Designed and delivered the responsive project showcase and content experience.'],problem:'The team needed a credible digital presence that explained its capabilities without exposing private operational systems.',solution:'A cinematic company portfolio with curated case studies, public links and privacy-aware project details.',features:['Project showcase carousel','Detailed project modals','Service presentation','Team profiles','Responsive interactions'],tech:['Next.js','React','TypeScript','Tailwind CSS'],status:'Live company portfolio',live:'https://it.supuncompanies.com/',github:'https://github.com/anulmethnula/Supun-IT-Solutions-Portfolio'},
+      {title:'Guest & Resident Feedback System',category:'Professional · Business System',cover:'assets/media/guest-feedback-cover.webp',description:'A QR-led feedback platform with structured forms, dashboards, alerts and management insights.',overview:'A web and mobile feedback workflow designed for hospitality, residential and shared-facility environments.',role:'Business Analyst',responsibilities:['Defined functional, non-functional, data and API requirements.','Designed feedback journeys, dashboards, acceptance criteria and urgent-rating alerts.'],problem:'Feedback was difficult to collect consistently by area and convert into timely action.',solution:'A QR-based journey with secure management views, structured data and urgent feedback alerts.',features:['QR access by location','Multi-step feedback forms','Management dashboard','Urgent-rating alerts','Secure administration'],tech:['React','Firebase','Capacitor','Figma','Draw.io'],status:'Professional case study',github:'https://github.com/anulmethnula/feedback-system'},
+      {title:'Y-MAC Footwear',category:'Professional · E-Commerce',cover:'assets/media/ymac-footwear-cover.webp',description:'A footwear shopping and inventory experience combining product discovery, ordering and sales visibility.',overview:'A responsive footwear platform built around customer shopping needs and practical product inventory controls.',role:'Business Analyst & Developer',responsibilities:['Designed browsing, product selection, cart and order workflows.','Aligned customer experience with inventory visibility and sales reporting.'],problem:'Customers needed a clear buying journey while the business needed dependable visibility into sizes, stock and orders.',solution:'A responsive commerce platform connecting product choice, stock availability and order processing.',features:['Footwear catalogue','Size and color selection','Inventory status','Cart and order processing','Sales analytics'],tech:['TypeScript','React','Responsive CSS'],status:'Active development',github:'https://github.com/anulmethnula/ymac'},
+      {title:'CAMY Event Registration',category:'Professional · Event Platform',cover:'assets/media/camy-event-registration-cover.webp',description:'A responsive event platform for discovery, registration, digital tickets, check-in and organizer analytics.',overview:'An end-to-end registration experience serving attendees and event organizers from discovery through live check-in.',role:'Software Developer',responsibilities:['Built event discovery, registration, ticket and attendee journeys.','Delivered organizer setup, check-in and participation reporting workflows.'],problem:'Event registration and attendance tracking needed a faster, more organized digital process.',solution:'A responsive event platform with registration forms, QR tickets and live organizer metrics.',features:['Event discovery','Registration forms','Digital QR tickets','Organizer dashboard','Live attendee check-in'],tech:['HTML','CSS','JavaScript','Vercel'],status:'Live project',live:'https://camy-event-comformation.vercel.app',github:'https://github.com/anulmethnula/camy-event-registration'},
+      {title:'Advanced Enterprise Resource Planning',category:'Academic · ERP Analysis',cover:'assets/media/advanced-erp-cover.webp',description:'A comparative ERP study covering modules, integration, implementation approaches, risks and business value.',overview:'An academic team project evaluating how enterprise platforms support integrated business transformation.',role:'Business Analyst',responsibilities:['Compared modules, integration approaches and enterprise use cases.','Evaluated transformation risks and presented mitigation recommendations.'],problem:'Organizations need to understand ERP fit, implementation implications and transformation risk before adoption.',solution:'A structured comparison of leading ERP approaches, business use cases and risk controls.',features:['ERP module comparison','Integration analysis','Implementation evaluation','Risk assessment','Stakeholder presentation'],tech:['SAP S/4HANA','Oracle NetSuite','Business Analysis'],status:'Completed academic project'},
+      {title:'QR-Based E-Ticketing System',category:'Academic · Mobility Platform',cover:'assets/media/qr-ticketing-cover.webp',description:'A QR ticketing concept covering trip management, digital wallets, dynamic fares and passenger workflows.',overview:'A team system concept for digitizing public-transport ticket purchase, validation and fare processing.',role:'Business Analyst',responsibilities:['Translated stakeholder needs into requirements, UML and acceptance criteria.','Defined trip, QR validation, wallet and dynamic-fare workflows for the team.'],problem:'Manual ticketing creates friction, limited traceability and slow fare handling for passengers and operators.',solution:'A cross-platform QR ticketing architecture with wallets, trip records and configurable fares.',features:['QR ticket validation','Trip management','Digital wallet','Dynamic fare calculation','Passenger history'],tech:['React PWA','Flutter','Node.js','Firebase','UML'],status:'Completed academic project'},
+      {title:'Online Gas Delivery System',category:'Academic · Service Design',cover:'assets/media/gas-delivery-cover.webp',description:'A requirements and UX project for safer, clearer gas ordering, fulfilment and delivery tracking.',overview:'A team business-analysis project defining the customer and operational journey for online gas delivery.',role:'Business Analyst',responsibilities:['Gathered and prioritized requirements and clarified project scope.','Designed BPMN processes and Figma wireframes for ordering and delivery.'],problem:'Customers needed a convenient ordering process while operations required traceable fulfilment and delivery steps.',solution:'A modeled end-to-end ordering journey supported by process diagrams and validated interface wireframes.',features:['Online ordering','Delivery workflow','Order tracking','BPMN process model','Responsive wireframes'],tech:['Figma','Draw.io','BPMN','Requirements Analysis'],status:'Completed academic project'},
+      {title:'Queue Management System',category:'Academic · Project Delivery',cover:'assets/media/queue-management-cover.webp',description:'An Agile delivery project covering backlog prioritization, sprint coordination, risks and milestones.',overview:'A team project demonstrating structured Scrum planning and project coordination for a digital queue solution.',role:'Project Manager',responsibilities:['Facilitated planning poker, sprint planning and daily scrums.','Tracked epics, requirements, blockers, risks and delivery documentation.'],problem:'The project required coordinated prioritization and transparent progress to deliver the most valuable queue features first.',solution:'A Scrum delivery approach with a maintained backlog, milestone tracking and active blocker management.',features:['Sprint backlog','Planning poker','Epic tracking','Risk and blocker management','Delivery documentation'],tech:['Agile','Scrum','Jira','Project Documentation'],status:'Completed academic project'},
+      {title:'Hotel Management System',category:'Academic · Web System',cover:'assets/media/hotel-management-cover.webp',description:'A modeled booking and administration solution supported by UML, database design and web workflows.',overview:'A team project defining the functional and data architecture for hotel booking and administration.',role:'Business Analyst',responsibilities:['Modeled functional needs with use-case, class, sequence and ER diagrams.','Specified customer booking and administration workflows.'],problem:'Booking and administration activities needed a structured system model and consistent data relationships.',solution:'A MySQL-backed web-system design connecting guest bookings with hotel administration.',features:['Customer booking','Administration workflow','Use-case model','Sequence and class diagrams','ER data model'],tech:['Web Technologies','MySQL','UML','ER Modeling'],status:'Completed academic project'}
+    ];
+    const viewport=root.querySelector('.carousel-viewport');
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active=0,touchStartX=0,touchStartY=0,lastFocus=null,autoTimer=0;
+    const escapeHtml=value=>String(value).replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+    stage.innerHTML=projects.map((project,index)=>`<article class="project-slide" data-project-index="${index}" aria-label="${escapeHtml(project.title)}"><div class="project-slide-cover"><img src="${project.cover}" alt="${escapeHtml(project.title)} cover" width="1600" height="900" loading="lazy"></div><div class="project-slide-body"><span class="project-slide-category">${escapeHtml(project.category)}</span><h3>${escapeHtml(project.title)}</h3><p>${escapeHtml(project.description)}</p><span class="project-slide-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></div></article>`).join('');
+    dots.innerHTML=projects.map((project,index)=>`<button class="carousel-dot" type="button" data-project-dot="${index}" aria-label="Go to ${escapeHtml(project.title)}"></button>`).join('');
+    const slides=[...stage.querySelectorAll('.project-slide')];
+    const dotButtons=[...dots.querySelectorAll('.carousel-dot')];
+    const distance=index=>index-active;
+    const render=()=>{
+      slides.forEach((slide,index)=>{ const delta=distance(index); slide.className=`project-slide ${delta===0?'is-active':delta===-1?'is-prev':delta===1?'is-next':delta<0?'is-far-prev':'is-far-next'}`; slide.tabIndex=delta===0?0:-1; slide.setAttribute('aria-hidden',Math.abs(delta)>1?'true':'false'); });
+      dotButtons.forEach((dot,index)=>dot.classList.toggle('is-active',index===active));
+      count.textContent=`${String(active+1).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}`;
+      dotButtons[active]?.scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'nearest',inline:'center'});
+    };
+    const goTo=index=>{ active=(index+projects.length)%projects.length; render(); restartAuto(); };
+    const step=direction=>goTo(active+direction);
+    const restartAuto=()=>{ clearInterval(autoTimer); if(reduced.matches||modal.classList.contains('is-open')) return; autoTimer=setInterval(()=>step(1),6500); };
+    const fillList=(element,values)=>{ element.innerHTML=values.map(value=>`<li>${escapeHtml(value)}</li>`).join(''); };
+    const openModal=index=>{
+      const project=projects[index]; lastFocus=document.activeElement;
+      document.getElementById('projectModalCover').src=project.cover; document.getElementById('projectModalCover').alt=`${project.title} cover`;
+      document.getElementById('projectModalCategory').textContent=project.category; document.getElementById('projectModalTitle').textContent=project.title; document.getElementById('projectModalStatus').textContent=project.status;
+      document.getElementById('projectModalOverview').textContent=project.overview; document.getElementById('projectModalProblem').textContent=project.problem; document.getElementById('projectModalSolution').textContent=project.solution; document.getElementById('projectModalRole').textContent=project.role;
+      fillList(document.getElementById('projectModalResponsibilities'),project.responsibilities); fillList(document.getElementById('projectModalFeatures'),project.features);
+      document.getElementById('projectModalTech').innerHTML=project.tech.map(value=>`<span>${escapeHtml(value)}</span>`).join('');
+      const links=[]; if(project.live) links.push(`<a class="project-modal-link" href="${project.live}" target="_blank" rel="noopener noreferrer"><span>Live Website</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`); if(project.github) links.push(`<a class="project-modal-link" href="${project.github}" target="_blank" rel="noopener noreferrer"><span>GitHub Repository</span><i class="fa-brands fa-github"></i></a>`); document.getElementById('projectModalActions').innerHTML=links.join('');
+      modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('project-modal-open'); clearInterval(autoTimer); modal.querySelector('.project-modal-dialog').scrollTop=0; requestAnimationFrame(()=>modal.querySelector('.project-modal-close').focus());
+    };
+    const closeModal=()=>{ modal.classList.remove('is-open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('project-modal-open'); restartAuto(); lastFocus?.focus?.(); };
+    root.querySelector('.carousel-prev').addEventListener('click',()=>step(-1)); root.querySelector('.carousel-next').addEventListener('click',()=>step(1));
+    stage.addEventListener('click',event=>{ const slide=event.target.closest('.project-slide'); if(!slide)return; const index=Number(slide.dataset.projectIndex); if(index===active)openModal(index);else goTo(index); });
+    stage.addEventListener('keydown',event=>{ if((event.key==='Enter'||event.key===' ')&&event.target.matches('.project-slide')){event.preventDefault();openModal(active);} });
+    dots.addEventListener('click',event=>{ const dot=event.target.closest('[data-project-dot]');if(dot)goTo(Number(dot.dataset.projectDot)); });
+    viewport.addEventListener('keydown',event=>{ if(event.key==='ArrowLeft'){event.preventDefault();step(-1);}if(event.key==='ArrowRight'){event.preventDefault();step(1);}if(event.key==='Home'){event.preventDefault();goTo(0);}if(event.key==='End'){event.preventDefault();goTo(projects.length-1);} });
+    viewport.addEventListener('touchstart',event=>{ const touch=event.changedTouches[0];touchStartX=touch.clientX;touchStartY=touch.clientY;clearInterval(autoTimer); },{passive:true});
+    viewport.addEventListener('touchend',event=>{ const touch=event.changedTouches[0],dx=touch.clientX-touchStartX,dy=touch.clientY-touchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)step(dx<0?1:-1);else restartAuto(); },{passive:true});
+    root.addEventListener('mouseenter',()=>clearInterval(autoTimer)); root.addEventListener('mouseleave',restartAuto); root.addEventListener('focusin',()=>clearInterval(autoTimer)); root.addEventListener('focusout',event=>{if(!root.contains(event.relatedTarget))restartAuto();});
+    modal.addEventListener('click',event=>{if(event.target.closest('[data-project-close]'))closeModal();});
+    document.addEventListener('keydown',event=>{ if(!modal.classList.contains('is-open'))return; if(event.key==='Escape')closeModal(); if(event.key==='Tab'){const focusable=[...modal.querySelectorAll('button:not([disabled]),a[href]')];if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}} });
+    const section=document.getElementById('projects-pm');
+    const sectionObserver=new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle('projects-in-view',entry.isIntersecting);
+      if(entry.isIntersecting) requestAnimationFrame(()=>root.classList.add('is-ready'));
+    },{threshold:.16});
+    if(section)sectionObserver.observe(section);
+    reduced.addEventListener?.('change',restartAuto); render(); restartAuto();
   })();
 
   // Cinematic hero depth: one RAF loop, no rendering library or continuous idle work.
