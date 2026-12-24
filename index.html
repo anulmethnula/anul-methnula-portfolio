@@ -6282,6 +6282,253 @@
     #certifications.certifications-section,
     html[data-theme="light"] #certifications.certifications-section{ padding-bottom:34px !important; }
   }
+
+  /* Desktop presentation mode: exactly one complete portfolio section per viewport. */
+  @media (min-width:681px){
+    html,body{ scroll-snap-type:y mandatory; scroll-padding-top:0; }
+    .page > section.hero,
+    #skills,#projects-pm,#experience,#leadership,#education,#certifications,#project-rescue,#contact{
+      box-sizing:border-box !important;
+      width:100% !important;
+      height:100svh !important;
+      min-height:100svh !important;
+      max-height:100svh !important;
+      scroll-snap-align:start;
+      scroll-snap-stop:normal;
+      overflow:hidden !important;
+    }
+    #skills,#experience,#leadership,#education,#certifications{
+      padding-top:112px !important;
+      padding-bottom:32px !important;
+    }
+    #certifications.certifications-section,
+    html[data-theme="light"] #certifications.certifications-section{
+      height:100svh !important;
+      min-height:100svh !important;
+      max-height:100svh !important;
+      justify-content:center !important;
+      padding-top:104px !important;
+      padding-bottom:28px !important;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    html,body{ scroll-snap-type:y proximity; }
+  }
+  /* Certifications: a quiet graphite surface with the credentials as the focus. */
+  #certifications#certifications {
+    height:auto !important;
+    max-height:none !important;
+    padding:clamp(104px,15svh,154px) clamp(18px,8vw,120px) 48px !important;
+    background:radial-gradient(ellipse at 50% 12%,#292d32 0%,#16181b 54%,#101113 100%) !important;
+    animation:none !important;
+  }
+  #certifications :is(.cert-backdrop,.bracket),
+  #certifications::before,#certifications::after,
+  #certifications .ach::before,#certifications .ach::after { display:none !important; }
+  #certifications .sec-title {
+    width:auto;
+    padding:0;
+    margin:0 auto clamp(24px,4svh,42px) !important;
+    background:none !important;
+    box-shadow:none !important;
+    backdrop-filter:none;
+  }
+  #certifications .sec-title h2 {
+    font-size:clamp(1.95rem,4vw,3.75rem) !important;
+    line-height:1.08 !important;
+    color:#f7f7f8 !important;
+    -webkit-text-fill-color:#f7f7f8 !important;
+  }
+  #certifications .ach-grid {
+    width:min(100%,1080px);
+    margin-inline:auto;
+  }
+  #certifications .ach {
+    padding:clamp(16px,2.6vh,28px) clamp(15px,2vw,25px) !important;
+    border:1px solid #42464c !important;
+    border-radius:16px;
+    background:linear-gradient(145deg,#282b30,#1b1d20) !important;
+    box-shadow:0 10px 24px #0003 !important;
+  }
+  #certifications .ach .badge {
+    background:#383d44 !important;
+    color:#f0f2f4 !important;
+    box-shadow:none !important;
+  }
+  #certifications .ach strong { color:#f5f6f7 !important; -webkit-text-fill-color:#f5f6f7 !important; }
+  #certifications .ach small { color:#c3c8ce !important; }
+  #certifications .ach:hover { border-color:#777e88 !important; }
+  /* Leadership: a full photo alongside the roles, with natural height when space is tight. */
+  .page > #leadership.leadership-section {
+    height:auto !important;
+    max-height:none !important;
+    padding:clamp(106px,15svh,136px) clamp(16px,7vw,100px) 40px !important;
+    background:radial-gradient(ellipse at 25% 30%,#25292d,#101214 68%) !important;
+    color:#f5f5f5 !important;
+  }
+  #leadership .sec-title h2 {
+    font-size:clamp(2rem,4.2vw,3.65rem) !important;
+    line-height:1.08 !important;
+    -webkit-text-fill-color:#f5f5f5 !important;
+  }
+  #leadership .leadership-intro { color:#c1c6cb !important; margin-bottom:24px !important; }
+  #leadership .leadership-gallery[data-gallery] {
+    display:grid !important;
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(18px,3vw,38px);
+    width:min(100%,1150px) !important;
+    height:auto !important;
+    padding:0 !important;
+    border:0 !important;
+    background:none !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+  }
+  #leadership .leadership-gallery::before { display:none !important; }
+  .leadership-media {
+    position:relative;
+    isolation:isolate;
+    aspect-ratio:var(--leadership-photo-ratio,16/9);
+    overflow:hidden;
+    border-radius:18px;
+    box-shadow:0 16px 42px #0005;
+  }
+  #leadership .leadership-media .leadership-photo {
+    inset:0 !important;
+    height:100% !important;
+    object-fit:contain !important;
+    filter:none !important;
+  }
+  #leadership .leadership-gallery .guild-list {
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    transform:none !important;
+    grid-template-columns:1fr !important;
+    gap:9px !important;
+  }
+  #leadership .leadership-gallery .guild-item {
+    height:auto;
+    min-height:0 !important;
+    padding:12px !important;
+    grid-template-columns:40px minmax(0,1fr) !important;
+    column-gap:12px;
+    border-radius:14px !important;
+    background:#1d2023 !important;
+  }
+  #leadership .guild-item > i { width:38px !important; height:38px !important; }
+  #leadership .guild-event { font-size:1rem !important; }
+  #leadership .guild-item p { font-size:.875rem !important; }
+  @media (max-width:850px) {
+    #leadership .leadership-gallery[data-gallery] { grid-template-columns:1fr; max-width:620px; }
+  }
+  /* Project Rescue: one focused decision surface with a compact status bar. */
+  .page > #project-rescue.project-rescue {
+    height:auto !important;
+    max-height:none !important;
+    min-height:100svh !important;
+    margin:0 !important;
+    padding:clamp(105px,15svh,142px) clamp(15px,7vw,100px) 36px !important;
+    background:radial-gradient(ellipse at 50% 5%,#292e35,#131518 65%) !important;
+  }
+  #project-rescue .rescue-wrap { max-width:920px; }
+  #project-rescue .rescue-title {
+    font-size:clamp(2.6rem,6vw,4.5rem) !important;
+    line-height:1.05;
+    margin:0 !important;
+    color:#f6f7f8 !important;
+    -webkit-text-fill-color:#f6f7f8 !important;
+  }
+  #project-rescue :is(.rescue-kicker,.rescue-description) {
+    color:#c8cdd3 !important;
+    text-align:center;
+    margin:10px auto 22px !important;
+  }
+  #project-rescue :is(.rescue-title,.rescue-kicker,.rescue-description,.rescue-game) {
+    opacity:1;
+    transform:none;
+    animation:none !important;
+  }
+  #project-rescue .rescue-game {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    margin:0;
+    background:#15171a !important;
+    border-color:#41464d;
+    box-shadow:0 18px 48px #0005;
+  }
+  #project-rescue :is(.rescue-visual,.rescue-ambient,.rescue-mission-label,.rescue-game::before) { display:none; }
+  #project-rescue :is(.rescue-mission,.rescue-case) {
+    min-height:0;
+    padding:0;
+    border:0;
+    background:none !important;
+    box-shadow:none !important;
+  }
+  #project-rescue .rescue-stats {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  #project-rescue .rescue-mission .rescue-stat { background:#22262b !important; }
+  #project-rescue .rescue-mission .rescue-stat small { color:#c8cdd3; }
+  #project-rescue .rescue-mission .rescue-progress { width:100%; height:4px; margin:10px 0 0; }
+  #project-rescue .rescue-mission .rescue-progress span { height:100%; }
+  #project-rescue .rescue-case .rescue-panel {
+    min-height:0;
+    padding:clamp(20px,4vw,40px);
+    background:linear-gradient(145deg,#24282d,#191b1e) !important;
+  }
+  #project-rescue .rescue-ready-title { text-transform:none; }
+  #project-rescue .rescue-case .rescue-start:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+  /* Anul AI uses its own compact layout, independent of portfolio sections. */
+  #chatPanel.chat-panel {
+    box-sizing:border-box;
+    padding:0 !important;
+    margin:0;
+    width:min(400px,calc(100vw - 24px));
+    height:min(510px,calc(100dvh - 130px));
+    min-height:0;
+    border:1px solid #42464d;
+    border-radius:20px;
+    background:#141619;
+    box-shadow:0 20px 56px #0008;
+    color:#f4f5f6;
+  }
+  #chatPanel::before,#chatPanel .chat-status::before { display:none; }
+  #chatPanel :is(.chat-header,.chat-form,.chat-suggestions) {
+    background:#1b1e22;
+    border-color:#363a40;
+  }
+  #chatPanel .chat-header,#chatPanel .chat-form { padding:12px; }
+  #chatPanel :is(.chat-avatar,.chat-message-avatar,.chat-bubble,.chat-input,.chat-suggestion) {
+    background:#262a30;
+    border-color:#454a52;
+    color:#eef0f2;
+    box-shadow:none;
+    animation:none;
+  }
+  #chatPanel :is(.chat-status,.chat-input::placeholder) { color:#b6bdc6; }
+  #chatPanel .chat-close { width:44px; height:44px; color:#e3e6ea; }
+  #chatPanel .chat-messages { padding:14px; overscroll-behavior:contain; }
+  #chatPanel .chat-bubble { font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; }
+  #chatPanel .chat-bubble p { font-size:inherit; line-height:inherit; }
+  #chatPanel .chat-bubble a { color:#e1e9f9; text-decoration:underline; }
+  #chatPanel .chat-message.user .chat-bubble { background:#353d49; }
+  #chatPanel .chat-suggestions { flex-wrap:wrap; gap:6px; padding:8px 12px; }
+  #chatPanel .chat-suggestion { min-height:30px; padding:4px 9px; }
+  #chatPanel .chat-suggestion:hover { background:#393f48; }
+  #chatPanel .chat-send { background:#edf0f4; color:#181b20; }
+  #chatPanel :is(button,input,a):focus-visible { outline:2px solid #d3e1ff; outline-offset:2px; }
+  html:has(.portfolio-chat.is-open) .cursor-glow { visibility:hidden; }
+  @media (max-width:720px) {
+    #chatPanel.chat-panel {
+      right:12px;
+      bottom:calc(126px + env(safe-area-inset-bottom));
+      height:min(510px,calc(100dvh - 138px - env(safe-area-inset-bottom)));
+    }
+    #chatPanel .chat-input { font-size:16px; }
+  }
 </style>
 </head>
 <body>
@@ -6338,7 +6585,7 @@
     <section class="chat-panel" id="chatPanel" aria-hidden="true" aria-label="Chat with Anul AI">
       <header class="chat-header">
         <div class="chat-avatar" aria-hidden="true">AM</div>
-        <div class="chat-identity"><strong>Anul AI</strong><span class="chat-status">Portfolio + sourced knowledge</span></div>
+        <div class="chat-identity"><strong>Anul AI</strong><span class="chat-status">Portfolio assistant</span></div>
         <button class="chat-close" id="chatClose" type="button" aria-label="Close chat"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </header>
       <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions"></div>
@@ -6354,7 +6601,7 @@
       </div>
       <form class="chat-form" id="chatForm">
         <label class="sr-only" for="chatInput">Ask Anul AI a question</label>
-        <input class="chat-input" id="chatInput" type="text" maxlength="240" autocomplete="off" placeholder="Ask about Anul or anything...">
+        <input class="chat-input" id="chatInput" type="text" maxlength="240" autocomplete="off" placeholder="Type your question">
         <button class="chat-send" type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
       </form>
     </section>
@@ -6602,7 +6849,10 @@
       <div class="sec-title"><h2>Leadership Experience</h2></div>
       <p class="leadership-intro">A showcase of my campus leadership journey, involving team coordination, planning, communication and event execution.</p>
       <div class="leadership-gallery" data-gallery="aiesec">
-        <img class="leadership-photo is-active" src="assets/media/aiesec.jpeg" alt="AIESEC team members together" width="4160" height="2341" loading="lazy"><img class="leadership-photo" src="assets/media/aiesec1.png" alt="AIESEC leadership event moment" width="1280" height="720" loading="lazy">
+        <div class="leadership-media">
+          <img class="leadership-photo is-active" src="assets/media/aiesec.jpeg" alt="AIESEC team members together" width="4160" height="2341" loading="lazy">
+          <img class="leadership-photo" src="assets/media/aiesec1.png" alt="AIESEC leadership event moment" width="1280" height="720" loading="lazy">
+        </div>
         <div class="guild-list reveal">
           <div class="guild-item"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div class="guild-rank"><span class="guild-role">OCVP Logistics</span><span class="guild-event">Elevate 26 Career Fair</span></div><p>Planned &amp; managed end-to-end logistics for a 400+ delegate event.</p></div>
           <div class="guild-item"><i class="fa-regular fa-handshake" aria-hidden="true"></i><div class="guild-rank"><span class="guild-role">OCVP Partnership Dev.</span><span class="guild-event">Christmas OEM Event</span></div><p>Led partner outreach strategy and tracked partnership deliverables.</p></div>
@@ -6653,8 +6903,7 @@
       <div class="rescue-wrap">
         <div class="rescue-kicker">Interactive Case</div>
         <h2 class="rescue-title" id="rescue-title">Project Rescue</h2>
-        <p class="rescue-subtitle">Interactive Project Prioritization Case</p>
-        <p class="rescue-description">Make the call before the project clock runs out.</p>
+        <p class="rescue-description">Prioritize project requests before time runs out.</p>
         <div class="rescue-game is-idle" id="rescueGame">
           <aside class="rescue-mission" aria-label="Mission control">
             <div class="rescue-mission-label">Mission Control</div>
@@ -6668,7 +6917,6 @@
           <div class="rescue-case">
             <div class="rescue-panel" id="rescuePanel">
               <div id="rescueContent">
-                <div class="rescue-request-label">Project Decision Lab</div>
                 <h3 class="rescue-ready-title">Ready to begin?</h3>
                 <p class="rescue-ready-copy">10 project situations &bull; 30 seconds &bull; 3 priority levels</p>
               </div>
@@ -6963,6 +7211,7 @@
   leadershipSequence.forEach(photo=>{const preload=new Image();preload.src=photo;});
   document.querySelectorAll('[data-gallery="aiesec"]').forEach(gallery=>{
     const layers=[...gallery.querySelectorAll('.leadership-photo')];
+    const media=gallery.querySelector('.leadership-media');
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
     let current=0,activeLayer=0,cycleTimer=0,visible=false,transitioning=false;
     const scheduleLeadershipCycle=()=>{
@@ -6975,6 +7224,9 @@
       const nextLayer=activeLayer===0?1:0;
       const incoming=layers[nextLayer],outgoing=layers[activeLayer];
       const reveal=()=>{
+        if(incoming.naturalWidth && incoming.naturalHeight){
+          media?.style.setProperty('--leadership-photo-ratio', `${incoming.naturalWidth} / ${incoming.naturalHeight}`);
+        }
         current=index;incoming.classList.add('is-active');
         setTimeout(()=>{outgoing.classList.remove('is-active');activeLayer=nextLayer;transitioning=false;scheduleLeadershipCycle();},560);
       };
@@ -7037,7 +7289,7 @@
     chatToggle.setAttribute('aria-label', open ? 'Close Anul AI chat' : 'Open Anul AI chat');
     if(open && !chatStarted){
       chatStarted = true;
-      addChatMessage('<span class="chat-answer-title">Hi! I’m Anul AI.</span><div class="chat-answer-body"><p>Ask about Anul’s portfolio—or ask a general question. I’ll keep the answer clear and concise.</p></div>', 'bot', true);
+      addChatMessage('Ask me about Anul’s projects, experience, or skills, or type a question of your own.', 'bot');
     }
     if(open && focusInput) setTimeout(()=>chatInput.focus(), 120);
   }
@@ -7277,6 +7529,14 @@
     const top=Math.max(0,window.scrollY+section.getBoundingClientRect().top);
     window.scrollTo({top,behavior});
   }
+  function stabilizeSectionStart(section){
+    if(!section)return;
+    [0,80,260,700,1600,2400].forEach(delay=>{
+      setTimeout(()=>{
+        if(resolveNavHash(location.hash)===section)scrollToSectionStart(section,'auto');
+      },delay);
+    });
+  }
   navLinks.forEach(link=>link.addEventListener('click',event=>{
     const section=resolveNavHash(link.hash);
     if(!section)return;
@@ -7285,14 +7545,16 @@
     if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
     scrollToSectionStart(section,'auto');
     requestAnimationFrame(()=>scrollToSectionStart(section,'auto'));
+    setTimeout(()=>{
+      if(resolveNavHash(location.hash)===section)scrollToSectionStart(section,'auto');
+    },180);
   }));
   function scrollToAliasedHash(){
     if(!location.hash)return;
     const section=resolveNavHash(location.hash);
     if(!section)return;
     if(section.id==='leadership') section.querySelector('.guild-list')?.classList.add('in');
-    scrollToSectionStart(section,'auto');
-    setTimeout(()=>scrollToSectionStart(section,'auto'),180);
+    stabilizeSectionStart(section);
   }
   window.addEventListener('hashchange',scrollToAliasedHash);
   window.addEventListener('load',()=>setTimeout(scrollToAliasedHash,120));
